@@ -1,0 +1,74 @@
+{
+  "resources": {"wood": 999, "stone": 999, "metal": 999},
+  "ammo": {
+    "AthenaAmmoDataShells": 30,
+    "AthenaAmmoDataBulletsMedium": 180,
+    "AthenaAmmoDataBulletsLight": 200
+  },
+  "loadouts": [
+    { "id": "balanced", "name": "Équilibré", "role": "close",
+      "items": [
+        {"id": "WID_Assault_AutoHigh_Athena_VR_Ore_T03", "count": 1},
+        {"id": "WID_Shotgun_Standard_Athena_SR_Ore_T03", "count": 1, "vaulted": true},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "Athena_Shields", "count": 3},
+        {"id": "WID_Athena_Flopper", "count": 4}
+      ] },
+    { "id": "pressure", "name": "Pression", "role": "close",
+      "items": [
+        {"id": "WID_Assault_AutoHigh_Athena_VR_Ore_T03", "count": 1},
+        {"id": "WID_Shotgun_Standard_Athena_SR_Ore_T03", "count": 1, "vaulted": true},
+        {"id": "WID_Athena_SMG_VR", "count": 1},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "WID_Athena_Flopper", "count": 4}
+      ] },
+    { "id": "rotation", "name": "Rotation", "role": "mid",
+      "items": [
+        {"id": "WID_Assault_AutoHigh_Athena_VR_Ore_T03", "count": 1},
+        {"id": "WID_Shotgun_Charge_Athena_SR_Ore_T03", "count": 1},
+        {"id": "Athena_ShockGrenade", "count": 3, "vaulted": true},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "WID_Athena_Flopper", "count": 4}
+      ] },
+    { "id": "height", "name": "Height", "role": "mid",
+      "items": [
+        {"id": "WID_Assault_SemiAuto_Athena_SR_Ore_T03", "count": 1},
+        {"id": "WID_Shotgun_Standard_Athena_VR_Ore_T03", "count": 1, "vaulted": true},
+        {"id": "Athena_ShockGrenade", "count": 3, "vaulted": true},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "WID_Athena_Flopper", "count": 4}
+      ] },
+    { "id": "w_key", "name": "W-Key", "role": "close",
+      "items": [
+        {"id": "WID_Assault_AutoHigh_Athena_VR_Ore_T03", "count": 1},
+        {"id": "WID_Shotgun_Standard_Athena_VR_Ore_T03", "count": 1, "vaulted": true},
+        {"id": "WID_Pistol_RapidFireSMG_Athena_SR_Ore_T03", "count": 1},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "Athena_ChillBronco", "count": 4}
+      ] },
+    { "id": "tarper", "name": "Tarper", "role": "close",
+      "items": [
+        {"id": "WID_Assault_AutoHigh_Athena_SR_Ore_T03", "count": 1},
+        {"id": "WID_Shotgun_HighSemiAuto_Athena_SR_Ore_T03", "count": 1},
+        {"id": "WID_Athena_AppleSun", "count": 3},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "Athena_ChillBronco", "count": 4}
+      ] },
+    { "id": "low_ground", "name": "Low Ground", "role": "close",
+      "items": [
+        {"id": "WID_Athena_SMG_SR", "count": 1},
+        {"id": "WID_Shotgun_Standard_Athena_SR_Ore_T03", "count": 1, "vaulted": true},
+        {"id": "WID_Athena_AppleSun", "count": 3},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "WID_Athena_Flopper", "count": 4}
+      ] },
+    { "id": "heal_off", "name": "Heal Off", "role": "mid",
+      "items": [
+        {"id": "WID_Assault_SemiAuto_Athena_SR_Ore_T03", "count": 1},
+        {"id": "WID_Shotgun_HighSemiAuto_Athena_SR_Ore_T03", "count": 1},
+        {"id": "Athena_ShieldSmall", "count": 6},
+        {"id": "Athena_ChillBronco", "count": 4},
+        {"id": "WID_Athena_Flopper", "count": 4}
+      ] }
+  ]
+}
