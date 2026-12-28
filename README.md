@@ -1,58 +1,74 @@
-![SaturnFN • Archive du projet macOS, Chapitre 2 Saison 3](docs/orbit.svg)
+<p align="center">
+  <img src="image.png" width="100%" alt="SaturnFN in pink against a snowy sky, with a Santa hat on the wordmark">
+</p>
 
 <div align="center">
 
-**[Démo locale](#démo-locale) · [Explorer les sources](#explorer-les-sources) · [Tests](#tests) · [Licence](#licence)**
+# SaturnFN Open Source
+
+**Chapter 2 · Season 3 &nbsp; / &nbsp; macOS &nbsp; / &nbsp; 13.40**
+
+[Run the demo](#run-the-demo) &nbsp; · &nbsp; [Explore the code](#explore-the-code) &nbsp; · &nbsp; [Run the tests](#run-the-tests) &nbsp; · &nbsp; [MIT License](LICENSE)
 
 </div>
 
-# SaturnFN Open Source
+> **Read-only archive.** I’m keeping this snapshot online for anyone curious about how SaturnFN worked. I won’t accept pull requests, provide support, or ship updates here. You’re welcome to fork it and take it in your own direction.
 
-SaturnFN était un projet étudiant indépendant porté par **Atomic** autour de Fortnite 13.40 sur Mac. Cette archive conserve une sélection du code qui organisait les parties, du choix des équipes au déplacement de la dernière zone.
+## Inside a LateGame match
 
-> [!IMPORTANT]
-> **Archive en lecture seule.** Je ne maintiens plus cette édition et je n’accepterai aucune pull request. Il n’y aura ni correctifs, ni assistance, ni nouvelles versions ici. Si vous souhaitez poursuivre le travail, vous pouvez créer votre propre fork dans les conditions de la licence.
+SaturnFN was an independent student project by **Atomic** that brought Fortnite Chapter 2, Season 3 to Mac players. This archive follows one part of that story from start to finish. How do you drop six players into the final minutes of a match and give every duo a chance?
 
-## Démo locale
+Before anyone lands, the match planner pairs the players, deals out equipment and draws the storm. In the example below, the next circle sits halfway outside the first. The duo on the right has the longest trip.
 
-Comment répartir six joueurs en trois duos et préparer la tempête avant même le début de la partie ? Avec **Node.js 24** dans le dossier du dépôt, lancez simplement
+<img src="docs/storm.svg" width="100%" alt="A match generated with the saturn seed. Three duos start inside the first circle. The storm moves toward the upper left.">
+
+## Run the demo
+
+With **Node.js 24** installed, open the repository folder and run
 
 ```sh
 node demo.js
 ```
 
-Le premier tableau montre les équipes et leur équipement. Le second donne le rayon de chaque zone en mètres. Les six joueurs sont fictifs. Aucun compte, téléchargement de jeu ou service en ligne n’est nécessaire.
+You’ll see two tables. The first shows who landed together and what they carried. The second follows the storm as its radius shrinks to zero. Everything runs locally with six fictional players and no package install.
 
-Pour essayer un autre tirage, donnez un mot au générateur. À configuration identique, le même mot reproduit le même plan.
+**Try a different draw.** The word after the command is the seed. Use the same word twice to replay the same plan, or switch back to `saturn` to reproduce the diagram.
 
 ```sh
-node demo.js lagon
+node demo.js lagoon
 ```
 
-## Explorer les sources
+## Explore the code
 
-| Si vous voulez comprendre… | Commencez ici |
-| --- | --- |
-| Comment une partie prend forme | [Plan LateGame](Server/Multiplayer/lategame-manager.js) |
-| Comment garder les groupes ensemble | [Équipes](Server/Multiplayer/lategame-teams.js) et [file d’attente](Server/Multiplayer/lategame-matchmaking.js) |
-| Où les joueurs apparaissent | [Points de départ](Server/Multiplayer/lategame-spawns.js) et [tempête](Server/Multiplayer/lategame-storm.js) |
-| Comment calculer le classement | [Barème Arène](Tools/Lobby/arena.js) et [points LateGame](Server/Multiplayer/lategame-scoring.js) |
-| Comment transitent les données | [Relais](Server/Multiplayer/relay.js) et [tests sur connexions simulées](Tests/MultiplayerRelaySecurityTests.js) |
-| Ce que le Mac prend en charge | [Réglages graphiques](Tools/Lobby/performance.js), [préférences du launcher](Launcher/src/shared) et [calculs C++](Source/Runtime/Core/Public/Math) |
+| Start with a question | Follow the code |
+| :--- | :--- |
+| How do friends stay together in the queue? | [Matchmaking](Server/Multiplayer/lategame-matchmaking.js) · [Teams](Server/Multiplayer/lategame-teams.js) |
+| Can teammates get the same equipment? | [Loadout selection](Server/Multiplayer/lategame-loadouts.js) · [Equipment pool](Server/Multiplayer/lategame-loadouts.json) |
+| How does the storm stay over land? | [Circle placement](Server/Multiplayer/lategame-storm.js) · [Spawn points](Server/Multiplayer/lategame-spawns.js) |
+| What ties the whole plan together? | [Match planner](Server/Multiplayer/lategame-manager.js) · [Plan tests](Tests/LateGameTests.js) |
+| How much is a placement worth? | [Arena rules](Tools/Lobby/arena.js) · [Scoring](Server/Multiplayer/lategame-scoring.js) |
 
-### Périmètre de l’archive
+<details>
+<summary><strong>Beyond LateGame · Networking, launcher and native code</strong></summary>
 
-Le dépôt contient des modules autonomes et des extraits adaptés pour la lecture hors ligne. Le jeu, les fichiers de contenu, le launcher complet, les comptes, les données de production, les outils de déploiement et les contrôles anticheat ne sont pas distribués. Cette sélection ne permet pas de démarrer le service SaturnFN ou de jouer une partie.
+- **Networking** · The [relay](Server/Multiplayer/relay.js) moves packets between peers. Its [tests](Tests/MultiplayerRelaySecurityTests.js) use simulated connections.
+- **Launcher** · Explore [preferred inventory slots](Launcher/src/shared/preferred-item-slots.ts), [display resolution](Launcher/src/shared/resolution.ts) and [graphics settings](Tools/Lobby/performance.js).
+- **C++** · Follow the [vector math](Source/Runtime/Core/Public/Math/Vector.h) into the [pickup rules](Source/FortniteGame/Public/Gameplay/FortPickupRules.h).
 
-## Tests
+</details>
 
-Les tests JavaScript utilisent uniquement les modules intégrés à Node.js.
+## Run the tests
+
+Run the JavaScript suite with the test runner built into Node.js.
 
 ```sh
 node --test Tests/*.js
 ```
 
-Pour vérifier le calcul des distances en C++17 sur macOS avec Clang, depuis la racine du dépôt, exécutez
+<details>
+<summary><strong>Optional · Check pickup distances with C++17 on macOS</strong></summary>
+
+With Clang installed, run these commands from the repository root. The executable goes into a temporary directory.
 
 ```sh
 build=$(mktemp -d)
@@ -60,8 +76,19 @@ clang++ -std=c++17 -ISource Tests/FortFloorLootDistanceTests.cpp Source/Runtime/
 "$build/distance"
 ```
 
-## Licence
+</details>
 
-La [licence MIT](LICENSE) d’origine et la mention de copyright Alpha OGFN sont conservées. Merci aux personnes qui ont testé SaturnFN sur Mac.
+## What’s preserved
 
-SaturnFN est un projet indépendant, sans affiliation avec Epic Games. Fortnite et les marques citées appartiennent à leurs propriétaires respectifs.
+This is a selection of source files adapted for offline study. The game client, game assets, full launcher, player accounts, production infrastructure and anti-cheat systems are excluded. You can generate a match plan here, but you can’t launch or host a playable match.
+
+The original [MIT License](LICENSE) and Alpha OGFN copyright notice are preserved. SaturnFN is an independent project with no affiliation with Epic Games. Fortnite is a trademark of Epic Games.
+
+---
+
+<div align="center">
+
+**To everyone who queued up on Mac, thank you.**
+<sub>Atomic &nbsp; · &nbsp; SaturnFN</sub>
+
+</div>

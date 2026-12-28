@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 324" role="img" aria-labelledby="title desc">
+<title id="title">LateGame Duo · saturn</title>
+<desc id="desc">Three pairs start inside a 147.5 metre circle. The next zone is centred on its rim. The last four phases move towards the upper left.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".2"><stop stop-color="#170d19"/><stop offset="1" stop-color="#3b1025"/></linearGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#f893b8" stroke-opacity=".11" fill="none"/></pattern>
+ <g id="pair"><path d="M0 0h21" stroke="#bcff73" stroke-width="1.7"/><circle r="4.5" fill="#bcff73"/><circle cx="21" r="4.5" fill="#bcff73"/></g>
+</defs>
+<rect width="960" height="324" rx="18" fill="url(#bg)"/>
+<rect x="504" y="12" width="444" height="300" rx="10" fill="url(#grid)"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#fff4fa">
+ <text x="42" y="52" font-size="15" letter-spacing="3" font-weight="bold" fill="#ff82ad">LATEGAME DUO  /  SATURN</text>
+ <text x="40" y="104" font-size="38" font-weight="bold" letter-spacing="-1">The final circles</text>
+ <g font-size="20">
+ <use href="#pair" x="47" y="155"/><text x="91" y="162">Three duo spawns</text>
+ <circle cx="57" cy="205" r="10" stroke="#ff639d" stroke-width="2" fill="none"/><text x="91" y="212">First zone · 147.5 m radius</text>
+ <path d="M42 255h30" stroke="#fff4fa" stroke-width="2" stroke-dasharray="4 4"/><text x="91" y="262">Path to the last centre</text>
+ </g>
+</g>
+<g transform="translate(760 195)" fill="#ff639d" fill-opacity=".07" stroke="#ff639d" stroke-width="2">
+ <circle r="103.25"/><circle cx="-63.06" cy="-81.76" r="51.625"/>
+ <circle cx="-92.19" cy="-114.57" r="25.81"/><circle cx="-107.25" cy="-130.52" r="12.90"/>
+ <circle cx="-114.56" cy="-138.70" r="6.45"/>
+ <path d="M0 0L-63.06 -81.76 -92.19 -114.57 -107.25 -130.52 -114.56 -138.70 -118.59 -142.41" stroke="#fff4fa" stroke-dasharray="4 4" fill="none"/>
+ <circle cx="-118.59" cy="-142.41" r="3" stroke="#fff4fa" fill="#fff4fa" fill-opacity="1"/>
+</g>
+<use href="#pair" x="696.03" y="167.67"/><use href="#pair" x="747.97" y="236.76"/><use href="#pair" x="786.8" y="171.24"/>
+</svg>

@@ -8,8 +8,8 @@ const players = Array.from({ length: 6 }, (_, i) => ({
 const plan = game.plan('lategame_duo', 'a'.repeat(32), players, process.argv[2] || 'saturn');
 console.log('SaturnFN  /  LateGame Duo');
 console.table(plan.players.map(({ accountId, team, loadout }) => ({
-  joueur: parseInt(accountId, 16), équipe: team, équipement: loadout
+  player: parseInt(accountId, 16), team: team, loadout: loadout
 })));
 console.table(plan.storm.circles.map(({ kind, radius }) => ({
-  phase: kind, 'rayon (m)': Math.round(radius / 100)
+  phase: kind, 'radius (m)': Math.round(radius / 100)
 })));
