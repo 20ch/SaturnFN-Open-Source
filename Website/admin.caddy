@@ -1,0 +1,13 @@
+@saturnAdmin {
+    method GET HEAD
+    path /admin /admin/ /admin/index.html
+}
+handle @saturnAdmin {
+    rewrite * /admin/index.html
+    root * /srv/saturnfn/website/current
+    header Cache-Control "no-store"
+    header X-Frame-Options "DENY"
+    header X-Robots-Tag "noindex, nofollow"
+    header Content-Security-Policy "default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    file_server
+}

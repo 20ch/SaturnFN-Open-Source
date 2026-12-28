@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "DokiDokiLiteratureClub",
+  "type": "skin",
+  "recipe": "outfit43",
+  "source": {
+    "version": "43.11",
+    "changelist": 60803671,
+    "platform": "Windows",
+    "ioStoreOnly": true,
+    "containers": ["pakchunk0-WindowsClient", "pakchunk1014-WindowsClient"]
+  },
+  "target": {
+    "version": "13.40",
+    "changelist": 14190742,
+    "platform": "Mac",
+    "schema": "Saved/Cosmetics/schema13/schema13-full.jsonl"
+  },
+  "skins": [
+    {"id": "Character_PlayfulAero", "name": "Monika"},
+    {"id": "Character_MileAhoy", "name": "Sayori"},
+    {"id": "Character_SolveBade", "name": "Natsuki"},
+    {"id": "Character_BeepPrime", "name": "Yuri"}
+  ],
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnDokiDokiData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnDokiDokiData_P.json"
+  },
+  "series": "saturnfn",
+  "base": {
+    "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/z_SaturnCosmetics_P.pak",
+    "sha256": "fb3a329c68d7fdbe63f1e1b0ec845ed6830193d78522ecd62f4a27ff13b68b4e"
+  },
+  "dependencies": [
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/base/z_SaturnCosmeticsData_P.pak",
+      "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/z_SaturnPoloProdigyData_P.pak",
+      "sha256": "c4d9272d67bd584111023d6c4d3b054c484ae51332afa6467bca79e6fb2f9103",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnPoloProdigyData_P.json"
+    }
+  ],
+  "compatibility": {
+    "material": "/Game/Characters/Player/Female/Medium/Bodies/F_MED_TNTina/Materials/M_CharacterCartoon.M_CharacterCartoon",
+    "lobbyPawn": "/Game/Athena/PlayerPawn_Athena.PlayerPawn_Athena_C",
+    "lobbyAnimation": "/Game/Abilities/Player/Pawns/MenuScreen_Athena.MenuScreen_Athena_C",
+    "lobbyMontageTable": "/Game/Animation/Game/MainPlayer/Menu/MontageLookUpTables/MediumFemale.MediumFemale",
+    "headAnimation": "/Game/Characters/Player/Common/Fortnite_Base_Head/Fortnite_Base_Head_Export_Skeleton_AnimBP.Fortnite_Base_Head_Export_Skeleton_AnimBP_C",
+    "bodyAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/F_Med_Soldier_01_Skeleton_AnimBP.F_Med_Soldier_01_Skeleton_AnimBP_C",
+    "accessoryAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Skins/RedKnightCube/Meshes/F_MED_Red_Knight_Cube_FaceAcc_AnimBP.F_MED_Red_Knight_Cube_FaceAcc_AnimBP_C"
+  }
+}

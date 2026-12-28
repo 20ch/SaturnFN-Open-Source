@@ -1,5 +1,6 @@
 #include "Runtime/Core/Public/Math/RandomStream.h"
-#include <chrono>
+#include "Runtime/Core/Public/HAL/PlatformDetection.h"
+#include "Runtime/Core/Public/HAL/PlatformMisc.h"
 
 #include <cmath>
 
@@ -9,7 +10,7 @@ FRandomStream::FRandomStream(uint64 InSeed)
 }
 
 FRandomStream::FRandomStream()
-    : FRandomStream(static_cast<uint64>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()) * 0x2545F4914F6CDD1Dull + 0x9E3779B97F4A7C15ull)
+    : FRandomStream(FPlatformMisc::GetTimeMilliseconds() * 0x2545F4914F6CDD1Dull + 0x9E3779B97F4A7C15ull)
 {
 }
 

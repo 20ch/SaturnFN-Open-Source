@@ -69,7 +69,7 @@ function events(accountId, hype = 0) {
 }
 
 // A full address like the other lobby images: the game's redirect sends it to our server.
-const ARENA_IMAGE = 'https://example.invalid/images/arena_solo_tile.png';
+const ARENA_IMAGE = 'https://fortnite-public-service-prod11.ol.epicgames.com/images/arena_solo_tile.png';
 
 function display(lang) {
   const french = lang === 'fr';

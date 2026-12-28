@@ -62,7 +62,7 @@ node demo.js lagoon
 Run the JavaScript suite with the test runner built into Node.js.
 
 ```sh
-node --test Tests/*.js
+node --test Tests/LateGameTests.js Tests/MultiplayerRelaySecurityTests.js Tests/PerformanceTests.js
 ```
 
 <details>
@@ -80,7 +80,17 @@ clang++ -std=c++17 -ISource Tests/FortFloorLootDistanceTests.cpp Source/Runtime/
 
 ## What’s preserved
 
-This is a selection of source files adapted for offline study. The game client, game assets, full launcher, player accounts, production infrastructure and anti-cheat systems are excluded. You can generate a match plan here, but you can’t launch or host a playable match.
+Explore the [original project guide](PROJECT.md) and the [technical notes](docs/). Historical documentation includes French.
+
+| Area | Source |
+| --- | --- |
+| Game server | [C++ runtime and gameplay](Source/) · [Build configuration](CMakeLists.txt) |
+| Online services | [Accounts, matchmaking, anti-cheat and Discord](Server/Multiplayer/) |
+| Match hosting | [Mac host](Tools/MacServer/) · [Linux host](Tools/Darling/) · [Staging](Tools/StagingVPS/) |
+| Desktop | [Launcher](Launcher/) · [Beta](launcherbeta/) · [Tide](LauncherBetaTide/) |
+| Web and motion | [Website](Website/) · [Video project](SaturnFNMotion/) |
+
+This source snapshot uses example addresses and identifiers. The original services, private history, accounts, game files and media bundles are absent. The LateGame selector uses the archive banner as a placeholder. Expect missing assets when building the apps. Treat deployment scripts as historical references. The demo above runs offline.
 
 The original [MIT License](LICENSE) and Alpha OGFN copyright notice are preserved. SaturnFN is an independent project with no affiliation with Epic Games. Fortnite is a trademark of Epic Games.
 

@@ -1,0 +1,38 @@
+{
+  "comment": "Shared by src/tutorial (picture) and scripts/generate-tutorial-score.mjs (keystroke sounds). Times in seconds; typing times are relative to their scene.",
+  "fps": 60,
+  "total": 64,
+  "overlap": 0.45,
+  "cps": 24,
+  "scenes": {
+    "intro": [0, 6.5],
+    "prep": [6.5, 11.5],
+    "download": [18, 8],
+    "allow": [26, 10],
+    "account": [36, 7.5],
+    "game": [43.5, 7.5],
+    "play": [51, 8],
+    "outro": [59, 5]
+  },
+  "typing": [
+    { "id": "spotlight", "scene": "prep", "at": 0.9, "text": "Terminal" },
+    { "id": "uname", "scene": "prep", "at": 2.9, "text": "uname -m" },
+    { "id": "rosetta", "scene": "prep", "at": 4.4, "text": "softwareupdate --install-rosetta --agree-to-license" },
+    { "id": "df", "scene": "prep", "at": 8.7, "text": "df -h /" },
+    { "id": "url", "scene": "download", "at": 0.6, "text": "saturnfn.invalid" },
+    { "id": "xattr", "scene": "allow", "at": 0.9, "text": "xattr -dr com.apple.quarantine /Applications/SaturnFN.app" },
+    { "id": "open", "scene": "allow", "at": 4.6, "text": "open -a SaturnFN" },
+    { "id": "code", "scene": "account", "at": 3.0, "text": "••••••••" },
+    { "id": "name", "scene": "account", "at": 4.0, "text": "Nova" },
+    { "id": "password", "scene": "account", "at": 4.6, "text": "••••••••••" }
+  ],
+  "clicks": [
+    { "scene": "download", "at": 2.7 },
+    { "scene": "download", "at": 4.6 },
+    { "scene": "download", "at": 6.0 },
+    { "scene": "account", "at": 2.55 },
+    { "scene": "account", "at": 5.8 },
+    { "scene": "game", "at": 1.6 },
+    { "scene": "play", "at": 2.7 }
+  ]
+}

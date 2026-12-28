@@ -1,0 +1,1287 @@
+{
+ "season": 13,
+ "quests": {
+  "quest:quest_s13_repeatable_elim": {
+   "templateId": "Quest:Quest_S13_Repeatable_Elim",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Elim.Quest_S13_Repeatable_Elim",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_elim": {
+     "count": 3,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_elim_assault": {
+   "templateId": "Quest:Quest_S13_Repeatable_Elim_Assault",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Elim_Assault.Quest_S13_Repeatable_Elim_Assault",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_elim_assault": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_elim_pistol": {
+   "templateId": "Quest:Quest_S13_Repeatable_Elim_Pistol",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Elim_Pistol.Quest_S13_Repeatable_Elim_Pistol",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_elim_pistol": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_elim_shotgun": {
+   "templateId": "Quest:Quest_S13_Repeatable_Elim_Shotgun",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Elim_Shotgun.Quest_S13_Repeatable_Elim_Shotgun",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_elim_shotgun": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_elim_smg": {
+   "templateId": "Quest:Quest_S13_Repeatable_Elim_SMG",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Elim_SMG.Quest_S13_Repeatable_Elim_SMG",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_elim_smg": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_elim_sniper": {
+   "templateId": "Quest:Quest_S13_Repeatable_Elim_Sniper",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Elim_Sniper.Quest_S13_Repeatable_Elim_Sniper",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_elim_sniper": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_harvest_metal": {
+   "templateId": "Quest:Quest_S13_Repeatable_Harvest_Metal",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Harvest_Metal.Quest_S13_Repeatable_Harvest_Metal",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_harvest_metal": {
+     "count": 500,
+     "rule": {
+      "stat": "harvest",
+      "resource": "metal"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_harvest_stone": {
+   "templateId": "Quest:Quest_S13_Repeatable_Harvest_Stone",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Harvest_Stone.Quest_S13_Repeatable_Harvest_Stone",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_harvest_stone": {
+     "count": 500,
+     "rule": {
+      "stat": "harvest",
+      "resource": "stone"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_harvest_wood": {
+   "templateId": "Quest:Quest_S13_Repeatable_Harvest_Wood",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Harvest_Wood.Quest_S13_Repeatable_Harvest_Wood",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_harvest_wood": {
+     "count": 500,
+     "rule": {
+      "stat": "harvest",
+      "resource": "wood"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_search_ammoboxes": {
+   "templateId": "Quest:Quest_S13_Repeatable_Search_AmmoBoxes",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Search_AmmoBoxes.Quest_S13_Repeatable_Search_AmmoBoxes",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_search_ammoboxes": {
+     "count": 5,
+     "rule": {
+      "stat": "ammobox"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_search_chests": {
+   "templateId": "Quest:Quest_S13_Repeatable_Search_Chests",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_Search_Chests.Quest_S13_Repeatable_Search_Chests",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_search_chests": {
+     "count": 5,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_repeatable_stormphases": {
+   "templateId": "Quest:Quest_S13_Repeatable_StormPhases",
+   "daily": true,
+   "path": "/Game/Athena/Items/Quests/RepeatableQuests/Quest_S13_Repeatable_StormPhases.Quest_S13_Repeatable_StormPhases",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_repeatable_stormphases": {
+     "count": 5,
+     "rule": {
+      "stat": "storm"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_feat_kill_manyweapons": {
+   "templateId": "Quest:quest_s13_feat_kill_manyweapons",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/Feats/Season13/quest_s13_feat_kill_manyweapons.quest_s13_feat_kill_manyweapons",
+   "xp": 0,
+   "objectives": {
+    "quest_s13_feat_kill_manyweapons_obj0": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    },
+    "quest_s13_feat_kill_manyweapons_obj1": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    },
+    "quest_s13_feat_kill_manyweapons_obj2": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pickaxe"
+     }
+    },
+    "quest_s13_feat_kill_manyweapons_obj3": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    },
+    "quest_s13_feat_kill_manyweapons_obj4": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    },
+    "quest_s13_feat_kill_manyweapons_obj5": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_feat_land_firsttime": {
+   "templateId": "Quest:quest_s13_feat_land_firsttime",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/Feats/Season13/quest_s13_feat_land_firsttime.quest_s13_feat_land_firsttime",
+   "xp": 0,
+   "objectives": {
+    "quest_s13_feat_land_firsttime_obj0": {
+     "count": 1,
+     "rule": {
+      "stat": "land"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_feat_kill_pickaxe": {
+   "templateId": "Quest:quest_s13_feat_kill_pickaxe",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/Feats/Season13/quest_s13_feat_kill_pickaxe.quest_s13_feat_kill_pickaxe",
+   "xp": 0,
+   "objectives": {
+    "quest_s13_feat_kill_pickaxe_obj0": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pickaxe"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_buildabrella_09": {
+   "templateId": "Quest:quest_s13_buildabrella_09",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/BattlePass/Season13/Quest_S13_BuildABrella_09.Quest_S13_BuildABrella_09",
+   "xp": 0,
+   "objectives": {
+    "quest_s13_buildabrella_09": {
+     "count": 50,
+     "rule": {
+      "stat": "storm"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_w6_q06": {
+   "templateId": "Quest:quest_s13_w6_q06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/BattlePass/Season13/quest_s13_w6_q06.quest_s13_w6_q06",
+   "xp": 35000,
+   "objectives": {
+    "quest_s13_w6_q06_obj0": {
+     "count": 10,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_w6_q07": {
+   "templateId": "Quest:quest_s13_w6_q07",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/BattlePass/Season13/quest_s13_w6_q07.quest_s13_w6_q07",
+   "xp": 80000,
+   "objectives": {
+    "quest_s13_w6_q07_obj0": {
+     "count": 100,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_w7_q06": {
+   "templateId": "Quest:quest_s13_w7_q06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/BattlePass/Season13/quest_s13_w7_q06.quest_s13_w7_q06",
+   "xp": 35000,
+   "objectives": {
+    "quest_s13_w7_q06_obj0": {
+     "count": 5,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_w7_q07": {
+   "templateId": "Quest:quest_s13_w7_q07",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/BattlePass/Season13/quest_s13_w7_q07.quest_s13_w7_q07",
+   "xp": 80000,
+   "objectives": {
+    "quest_s13_w7_q07_obj0": {
+     "count": 50,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_assault_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_assault_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Assault_01.Quest_S13_PunchCard_Elim_Assault_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_assault": {
+     "count": 3,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_assault_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_assault_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Assault_02.Quest_S13_PunchCard_Elim_Assault_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_assault": {
+     "count": 10,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_assault_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_assault_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Assault_03.Quest_S13_PunchCard_Elim_Assault_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_assault": {
+     "count": 25,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_assault_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_assault_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Assault_04.Quest_S13_PunchCard_Elim_Assault_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_assault": {
+     "count": 100,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_assault_05": {
+   "templateId": "Quest:quest_s13_punchcard_elim_assault_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Assault_05.Quest_S13_PunchCard_Elim_Assault_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_assault": {
+     "count": 500,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_assault_06": {
+   "templateId": "Quest:quest_s13_punchcard_elim_assault_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Assault_06.Quest_S13_PunchCard_Elim_Assault_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_assault": {
+     "count": 1000,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_chests_01": {
+   "templateId": "Quest:quest_s13_punchcard_search_chests_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_Chests_01.Quest_S13_PunchCard_Search_Chests_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_chests": {
+     "count": 10,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_chests_02": {
+   "templateId": "Quest:quest_s13_punchcard_search_chests_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_Chests_02.Quest_S13_PunchCard_Search_Chests_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_chests": {
+     "count": 50,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_chests_03": {
+   "templateId": "Quest:quest_s13_punchcard_search_chests_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_Chests_03.Quest_S13_PunchCard_Search_Chests_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_chests": {
+     "count": 500,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_chests_04": {
+   "templateId": "Quest:quest_s13_punchcard_search_chests_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_Chests_04.Quest_S13_PunchCard_Search_Chests_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_chests": {
+     "count": 1000,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_chests_05": {
+   "templateId": "Quest:quest_s13_punchcard_search_chests_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_Chests_05.Quest_S13_PunchCard_Search_Chests_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_chests": {
+     "count": 5000,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_chests_06": {
+   "templateId": "Quest:quest_s13_punchcard_search_chests_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_Chests_06.Quest_S13_PunchCard_Search_Chests_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_chests": {
+     "count": 10000,
+     "rule": {
+      "stat": "chest"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_ammoboxes_01": {
+   "templateId": "Quest:quest_s13_punchcard_search_ammoboxes_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_AmmoBoxes_01.Quest_S13_PunchCard_Search_AmmoBoxes_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_ammoboxes": {
+     "count": 10,
+     "rule": {
+      "stat": "ammobox"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_ammoboxes_02": {
+   "templateId": "Quest:quest_s13_punchcard_search_ammoboxes_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_AmmoBoxes_02.Quest_S13_PunchCard_Search_AmmoBoxes_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_ammoboxes": {
+     "count": 50,
+     "rule": {
+      "stat": "ammobox"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_ammoboxes_03": {
+   "templateId": "Quest:quest_s13_punchcard_search_ammoboxes_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_AmmoBoxes_03.Quest_S13_PunchCard_Search_AmmoBoxes_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_ammoboxes": {
+     "count": 500,
+     "rule": {
+      "stat": "ammobox"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_ammoboxes_04": {
+   "templateId": "Quest:quest_s13_punchcard_search_ammoboxes_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_AmmoBoxes_04.Quest_S13_PunchCard_Search_AmmoBoxes_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_ammoboxes": {
+     "count": 1000,
+     "rule": {
+      "stat": "ammobox"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_ammoboxes_05": {
+   "templateId": "Quest:quest_s13_punchcard_search_ammoboxes_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_AmmoBoxes_05.Quest_S13_PunchCard_Search_AmmoBoxes_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_ammoboxes": {
+     "count": 5000,
+     "rule": {
+      "stat": "ammobox"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_search_ammoboxes_06": {
+   "templateId": "Quest:quest_s13_punchcard_search_ammoboxes_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Search_AmmoBoxes_06.Quest_S13_PunchCard_Search_AmmoBoxes_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_search_ammoboxes": {
+     "count": 10000,
+     "rule": {
+      "stat": "ammobox"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_differentweapons_pistol": {
+   "templateId": "Quest:quest_s13_punchcard_elim_differentweapons_pistol",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_DifferentWeapons_Pistol.Quest_S13_PunchCard_Elim_DifferentWeapons_Pistol",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_differentweapons_pistol": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_differentweapons_assault": {
+   "templateId": "Quest:quest_s13_punchcard_elim_differentweapons_assault",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_DifferentWeapons_Assault.Quest_S13_PunchCard_Elim_DifferentWeapons_Assault",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_differentweapons_assault": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "assault"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_differentweapons_smg": {
+   "templateId": "Quest:quest_s13_punchcard_elim_differentweapons_smg",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_DifferentWeapons_SMG.Quest_S13_PunchCard_Elim_DifferentWeapons_SMG",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_differentweapons_smg": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_differentweapons_shotgun": {
+   "templateId": "Quest:quest_s13_punchcard_elim_differentweapons_shotgun",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_DifferentWeapons_Shotgun.Quest_S13_PunchCard_Elim_DifferentWeapons_Shotgun",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_differentweapons_shotgun": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_differentweapons_sniper": {
+   "templateId": "Quest:quest_s13_punchcard_elim_differentweapons_sniper",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_DifferentWeapons_Sniper.Quest_S13_PunchCard_Elim_DifferentWeapons_Sniper",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_differentweapons_sniper": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_differentweapons_explosives": {
+   "templateId": "Quest:quest_s13_punchcard_elim_differentweapons_explosives",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_DifferentWeapons_Explosives.Quest_S13_PunchCard_Elim_DifferentWeapons_Explosives",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_differentweapons_explosives": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "explosive"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_01.Quest_S13_PunchCard_Elim_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim": {
+     "count": 5,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_02.Quest_S13_PunchCard_Elim_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim": {
+     "count": 25,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_03.Quest_S13_PunchCard_Elim_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim": {
+     "count": 100,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_04.Quest_S13_PunchCard_Elim_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim": {
+     "count": 500,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_05": {
+   "templateId": "Quest:quest_s13_punchcard_elim_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_05.Quest_S13_PunchCard_Elim_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim": {
+     "count": 1000,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_06": {
+   "templateId": "Quest:quest_s13_punchcard_elim_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_06.Quest_S13_PunchCard_Elim_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim": {
+     "count": 5000,
+     "rule": {
+      "stat": "kill"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_far_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_far_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Far_01.Quest_S13_PunchCard_Elim_Far_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_far": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "minDistance": 150
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_far_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_far_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Far_02.Quest_S13_PunchCard_Elim_Far_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_far": {
+     "count": 10,
+     "rule": {
+      "stat": "kill",
+      "minDistance": 150
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_far_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_far_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Far_03.Quest_S13_PunchCard_Elim_Far_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_far": {
+     "count": 25,
+     "rule": {
+      "stat": "kill",
+      "minDistance": 150
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_far_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_far_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Far_04.Quest_S13_PunchCard_Elim_Far_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_far": {
+     "count": 50,
+     "rule": {
+      "stat": "kill",
+      "minDistance": 150
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_pistol_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_pistol_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Pistol_01.Quest_S13_PunchCard_Elim_Pistol_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_pistol": {
+     "count": 3,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_pistol_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_pistol_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Pistol_02.Quest_S13_PunchCard_Elim_Pistol_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_pistol": {
+     "count": 10,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_pistol_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_pistol_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Pistol_03.Quest_S13_PunchCard_Elim_Pistol_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_pistol": {
+     "count": 25,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_pistol_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_pistol_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Pistol_04.Quest_S13_PunchCard_Elim_Pistol_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_pistol": {
+     "count": 100,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_pistol_05": {
+   "templateId": "Quest:quest_s13_punchcard_elim_pistol_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Pistol_05.Quest_S13_PunchCard_Elim_Pistol_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_pistol": {
+     "count": 500,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_pistol_06": {
+   "templateId": "Quest:quest_s13_punchcard_elim_pistol_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Pistol_06.Quest_S13_PunchCard_Elim_Pistol_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_pistol": {
+     "count": 1000,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pistol"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_explosive_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_explosive_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Explosive_01.Quest_S13_PunchCard_Elim_Explosive_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_explosive": {
+     "count": 3,
+     "rule": {
+      "stat": "kill",
+      "weapon": "explosive"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_explosive_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_explosive_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Explosive_02.Quest_S13_PunchCard_Elim_Explosive_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_explosive": {
+     "count": 10,
+     "rule": {
+      "stat": "kill",
+      "weapon": "explosive"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_explosive_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_explosive_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Explosive_03.Quest_S13_PunchCard_Elim_Explosive_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_explosive": {
+     "count": 25,
+     "rule": {
+      "stat": "kill",
+      "weapon": "explosive"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_explosive_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_explosive_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Explosive_04.Quest_S13_PunchCard_Elim_Explosive_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_explosive": {
+     "count": 100,
+     "rule": {
+      "stat": "kill",
+      "weapon": "explosive"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_explosive_05": {
+   "templateId": "Quest:quest_s13_punchcard_elim_explosive_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Explosive_05.Quest_S13_PunchCard_Elim_Explosive_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_explosive": {
+     "count": 500,
+     "rule": {
+      "stat": "kill",
+      "weapon": "explosive"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_explosive_06": {
+   "templateId": "Quest:quest_s13_punchcard_elim_explosive_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Explosive_06.Quest_S13_PunchCard_Elim_Explosive_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_explosive": {
+     "count": 1000,
+     "rule": {
+      "stat": "kill",
+      "weapon": "explosive"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_smg_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_smg_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_SMG_01.Quest_S13_PunchCard_Elim_SMG_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_smg": {
+     "count": 3,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_smg_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_smg_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_SMG_02.Quest_S13_PunchCard_Elim_SMG_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_smg": {
+     "count": 10,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_smg_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_smg_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_SMG_03.Quest_S13_PunchCard_Elim_SMG_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_smg": {
+     "count": 25,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_smg_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_smg_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_SMG_04.Quest_S13_PunchCard_Elim_SMG_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_smg": {
+     "count": 100,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_smg_05": {
+   "templateId": "Quest:quest_s13_punchcard_elim_smg_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_SMG_05.Quest_S13_PunchCard_Elim_SMG_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_smg": {
+     "count": 500,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_smg_06": {
+   "templateId": "Quest:quest_s13_punchcard_elim_smg_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_SMG_06.Quest_S13_PunchCard_Elim_SMG_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_smg": {
+     "count": 1000,
+     "rule": {
+      "stat": "kill",
+      "weapon": "smg"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_shotgun_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_shotgun_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Shotgun_01.Quest_S13_PunchCard_Elim_Shotgun_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_shotgun": {
+     "count": 3,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_shotgun_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_shotgun_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Shotgun_02.Quest_S13_PunchCard_Elim_Shotgun_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_shotgun": {
+     "count": 10,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_shotgun_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_shotgun_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Shotgun_03.Quest_S13_PunchCard_Elim_Shotgun_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_shotgun": {
+     "count": 25,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_shotgun_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_shotgun_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Shotgun_04.Quest_S13_PunchCard_Elim_Shotgun_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_shotgun": {
+     "count": 100,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_shotgun_05": {
+   "templateId": "Quest:quest_s13_punchcard_elim_shotgun_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Shotgun_05.Quest_S13_PunchCard_Elim_Shotgun_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_shotgun": {
+     "count": 500,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_shotgun_06": {
+   "templateId": "Quest:quest_s13_punchcard_elim_shotgun_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Shotgun_06.Quest_S13_PunchCard_Elim_Shotgun_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_shotgun": {
+     "count": 1000,
+     "rule": {
+      "stat": "kill",
+      "weapon": "shotgun"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_sniper_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_sniper_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Sniper_01.Quest_S13_PunchCard_Elim_Sniper_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_sniper": {
+     "count": 3,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_sniper_02": {
+   "templateId": "Quest:quest_s13_punchcard_elim_sniper_02",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Sniper_02.Quest_S13_PunchCard_Elim_Sniper_02",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_sniper": {
+     "count": 10,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_sniper_03": {
+   "templateId": "Quest:quest_s13_punchcard_elim_sniper_03",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Sniper_03.Quest_S13_PunchCard_Elim_Sniper_03",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_sniper": {
+     "count": 25,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_sniper_04": {
+   "templateId": "Quest:quest_s13_punchcard_elim_sniper_04",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Sniper_04.Quest_S13_PunchCard_Elim_Sniper_04",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_sniper": {
+     "count": 100,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_sniper_05": {
+   "templateId": "Quest:quest_s13_punchcard_elim_sniper_05",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Sniper_05.Quest_S13_PunchCard_Elim_Sniper_05",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_sniper": {
+     "count": 500,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_sniper_06": {
+   "templateId": "Quest:quest_s13_punchcard_elim_sniper_06",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Sniper_06.Quest_S13_PunchCard_Elim_Sniper_06",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_sniper": {
+     "count": 1000,
+     "rule": {
+      "stat": "kill",
+      "weapon": "sniper"
+     }
+    }
+   }
+  },
+  "quest:quest_s13_punchcard_elim_pickaxe_01": {
+   "templateId": "Quest:quest_s13_punchcard_elim_pickaxe_01",
+   "daily": false,
+   "path": "/Game/Athena/Items/Quests/PunchCards/Quest_S13_PunchCard_Elim_Pickaxe_01.Quest_S13_PunchCard_Elim_Pickaxe_01",
+   "xp": 14000,
+   "objectives": {
+    "quest_s13_punchcard_elim_pickaxe": {
+     "count": 1,
+     "rule": {
+      "stat": "kill",
+      "weapon": "pickaxe"
+     }
+    }
+   }
+  }
+ }
+}

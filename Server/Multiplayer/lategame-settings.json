@@ -16,6 +16,13 @@
       { "fromPhase": 7, "maxAlivePercent": 30 }
     ]
   },
+  "scoring": {
+    "minMatchSeconds": 30,
+    "minForfeitSeconds": 90,
+    "minFirstKillSeconds": 5,
+    "sharedNetwork": "flag",
+    "hostSanction": { "days": 7, "accusers": 2, "impossibleTables": 3 }
+  },
   "storm": {
     "graceSeconds": 20,
     "firstCenterJitterUu": 4000,

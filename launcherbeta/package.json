@@ -1,0 +1,51 @@
+{
+  "name": "saturnfn-beta",
+  "productName": "SaturnFN Beta",
+  "version": "1.1.1-beta.1",
+  "description": "Launcher beta indépendant de SaturnFN — Chapitre 2, Saison 3",
+  "private": true,
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:repo": "SATURN_ENGINE=repo electron-vite dev",
+    "dev:web": "vite --config vite.web.config.mts",
+    "build": "electron-vite build",
+    "build:web": "vite build --config vite.web.config.mts --outDir ../../out-web",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "dist": "npm run build && node --max-old-space-size=4096 ../Launcher/scripts/protect-launcher.mjs --beta && electron-builder --mac --universal"
+  },
+  "dependencies": {
+    "radix-ui": "^1.8.1",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "electron": "^44.8.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^6.0.0",
+    "javascript-obfuscator": "5.9.0",
+    "motion": "^14.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~5.9",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  },
+  "author": "SaturnFN",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

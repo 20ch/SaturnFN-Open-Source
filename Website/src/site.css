@@ -1,0 +1,285 @@
+/* The site's own components. Unlayered on purpose: these rules win over Tailwind's utilities and the shadcn defaults
+   they dress, so a primitive's default classes never fight a bespoke layout. */
+
+.shell { width: min(100% - 32px, 1160px); margin-inline: auto; }
+@media (min-width: 1024px) { .shell { width: min(100% - 240px, 1160px); } }
+
+.skip-link { position: fixed; z-index: 60; left: 16px; top: -64px; padding: 10px 14px; border-radius: 8px; background: var(--foam); color: var(--abyss); font-weight: 600; text-decoration: none; transition: top .15s; }
+.skip-link:focus { top: 16px; }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--foam); font-size: 14px; font-weight: 780; letter-spacing: 1.6px; text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+
+.quiet-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #b6cfcd; font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+.quiet-link:hover:not(:disabled) { background: rgb(232 243 241 / .08); color: var(--foam); }
+.quiet-link:disabled { opacity: .4; cursor: default; }
+.quiet-link svg { width: 17px; height: 17px; flex: none; }
+
+/* Status: a drop in still water. Rings spread only while the VPS answers. */
+.status { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--silt); font-size: 13px; font-weight: 560; white-space: nowrap; }
+.status[data-health=online] { color: var(--seafoam); }
+.status[data-health=maintenance] { color: #e5c58f; }
+.ripple { position: relative; display: grid; place-items: center; width: 10px; height: 10px; flex: none; }
+.ripple::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ripple i { position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; opacity: 0; }
+.status[data-health=online] .ripple i { animation: ripple 3.6s cubic-bezier(.2, .6, .3, 1) infinite; }
+.status[data-health=online] .ripple i:nth-child(2) { animation-delay: 1.2s; }
+.status[data-health=online] .ripple i:nth-child(3) { animation-delay: 2.4s; }
+.status[data-health=checking] .ripple::before { animation: blink 1.2s ease-in-out infinite; }
+@keyframes ripple { from { opacity: .75; transform: scale(.8); } to { opacity: 0; transform: scale(3.4); } }
+@keyframes blink { 50% { opacity: .3; } }
+
+/* Hero: the launcher's home screen at full size. The deck is the sea; its wave edge drifts with the line drawn on it. */
+.hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr; min-height: max(620px, 100svh); overflow: clip; }
+.hero-art { position: absolute; inset: 0; z-index: -2; background: url('/assets/ocean.png') 30% 46% / cover no-repeat; }
+.hero-deck { padding-inline: max(16px, calc((100% - 1160px) / 2)); }
+@media (min-width: 1024px) { .hero-deck { padding-inline: max(120px, calc((100% - 1160px) / 2)); } }
+.hero-deck { position: relative; isolation: isolate; align-self: end; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: 'title title' 'copy launch'; align-items: end; gap: 22px 56px; padding-bottom: 56px; }
+.hero-deck::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(18 72 82 / .5), rgb(8 36 45 / .84) 38%, rgb(8 29 37 / .98)); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); -webkit-mask: var(--wave-fill) 0 0 / 240px 16px repeat-x, linear-gradient(#000 0 0) 0 15px / 100% calc(100% - 15px) no-repeat; mask: var(--wave-fill) 0 0 / 240px 16px repeat-x, linear-gradient(#000 0 0) 0 15px / 100% calc(100% - 15px) no-repeat; animation: tide 24s linear infinite; }
+.waterline { position: absolute; top: 0; left: 0; right: 0; height: 16px; background: var(--wave-line) 0 0 / 240px 16px repeat-x; pointer-events: none; animation: tide-line 24s linear infinite; }
+@keyframes tide { to { -webkit-mask-position: -240px 0, 0 15px; mask-position: -240px 0, 0 15px; } }
+@keyframes tide-line { to { background-position: -240px 0; } }
+
+/* The water surface sits half an em plus the wave's 8 px into the title: above it dry foam, under it refracted seafoam. */
+.season-title { grid-area: title; display: grid; width: max-content; margin: -.5em 0 0; font-family: var(--font-display); font-size: clamp(78px, 16.5vw, 250px); font-weight: 800; line-height: .86; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
+.season-title > [aria-hidden] { grid-area: 1 / 1; padding-inline: .06em; margin-inline: -.06em; }
+.season-air { color: var(--foam); clip-path: inset(0 0 calc(100% - .5em - 8px) 0); }
+.season-sea { color: rgb(127 214 194 / .62); clip-path: inset(calc(.5em + 8px) 0 0 0); filter: url(#refraction); }
+.hero-copy { grid-area: copy; max-width: 560px; }
+.hero-tagline { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 650; line-height: 1.1; }
+.hero-description { margin: 10px 0 0; max-width: 48ch; color: #b3cbc9; font-size: 15.5px; line-height: 1.6; }
+.hero-launch { grid-area: launch; display: flex; flex-direction: column; gap: 12px; }
+.hero-meta { margin: 0; color: var(--silt); font-size: 12.5px; line-height: 1.55; text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) { .hero-deck { padding-bottom: 100px; } }
+@media (max-width: 767px) {
+  .hero-deck { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'copy' 'launch'; gap: 18px; padding-bottom: 104px; }
+  .hero-meta { text-align: left; }
+  .hero-art { background-position: 14% 46%; }
+}
+
+/* The one orange thing to press, sized and set like the launcher's Jouer. */
+.download-button { display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; gap: 12px; min-height: 62px; padding: 2px 22px 0; border-radius: 10px; background: var(--buoy); color: var(--buoy-ink); font-family: var(--font-display); font-size: 25px; font-weight: 800; line-height: 1; letter-spacing: .3px; text-transform: uppercase; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 12px 30px rgb(255 122 51 / .16); transition: background .15s, transform .15s; }
+.download-button:hover { background: #ff8c4f; }
+.download-button:active { transform: translateY(1px); }
+.download-button[aria-busy=true] { cursor: progress; }
+.download-button svg { width: 22px; height: 22px; margin-top: -2px; flex: none; }
+
+/* The Discord presence's "Lancer SaturnFN" page (/?lancer): a glass sheet floats over the surface while the launcher opens. */
+.launch-sheet { position: fixed; width: min(100% - 32px, 440px); max-width: none; margin: auto; padding: 34px 28px 22px; overflow: hidden; border: 0; border-radius: 22px; background: linear-gradient(180deg, rgb(18 72 82 / .78), rgb(8 29 37 / .96) 60%); color: var(--foam); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 24px 70px rgb(0 10 16 / .55); }
+.launch-sheet::backdrop { background: rgb(4 14 19 / .6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.launch-sheet h2 { margin: 14px 0 0; font-family: var(--font-display); font-size: 36px; font-weight: 800; line-height: .95; text-transform: uppercase; }
+.launch-text { margin: 10px 0 0; color: #b3cbc9; font-size: 15px; line-height: 1.55; }
+.launch-actions { display: grid; gap: 10px; margin-top: 24px; }
+.launch-actions .download-button, .launch-open { min-height: 54px; font-size: 21px; }
+.launch-open { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 2px 18px 0; border-radius: 10px; background: rgb(127 214 194 / .14); color: var(--foam); box-shadow: inset 0 0 0 1px var(--line-strong); font-family: var(--font-display); font-weight: 800; line-height: 1; text-transform: uppercase; text-decoration: none; transition: background .15s; }
+.launch-open:hover { background: rgb(127 214 194 / .24); }
+.launch-open svg { width: 20px; height: 20px; margin-top: -2px; flex: none; }
+.launch-sheet .quiet-link { display: flex; margin: 14px auto 0; }
+
+/* Depth gauge: the launcher's glass capsule on the left edge. Water rises in it as the page goes down. */
+.gauge { position: fixed; z-index: 40; left: 14px; top: 50%; transform: translateY(-50%); isolation: isolate; display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 28px; background: linear-gradient(180deg, rgb(14 44 54 / .4), rgb(6 22 29 / .52)); backdrop-filter: blur(16px) saturate(1.7); -webkit-backdrop-filter: blur(16px) saturate(1.7); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(255 255 255 / .05), 0 14px 40px rgb(0 10 16 / .34), 0 2px 6px rgb(0 10 16 / .2); }
+.gauge::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(170deg, rgb(255 255 255 / .5), rgb(255 255 255 / .1) 30%, rgb(255 255 255 / .04) 65%, rgb(127 214 194 / .32)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.gauge-tank { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; }
+.gauge-water { position: absolute; left: 0; right: 0; bottom: 0; height: calc(10px + var(--depth, 0) * (100% - 10px)); background: linear-gradient(180deg, rgb(127 214 194 / .36), rgb(127 214 194 / .12)); -webkit-mask: var(--wave-fill) 0 0 / 40px 6px repeat-x, linear-gradient(#000 0 0) 0 5px / 100% calc(100% - 5px) no-repeat; mask: var(--wave-fill) 0 0 / 40px 6px repeat-x, linear-gradient(#000 0 0) 0 5px / 100% calc(100% - 5px) no-repeat; animation: gauge-tide 3.5s linear infinite; transition: height .25s ease-out; }
+@keyframes gauge-tide { to { -webkit-mask-position: -40px 0, 0 5px; mask-position: -40px 0, 0 5px; } }
+.gauge a { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 20px; color: #d3e4e2; transition: color .15s, background .15s, box-shadow .15s; }
+.gauge a svg { width: 21px; height: 21px; filter: drop-shadow(0 1px 2px rgb(0 12 16 / .45)); }
+.gauge a:hover { color: #fff; background: rgb(255 255 255 / .09); }
+/* The language switch sits under the sections, set apart by a hairline. */
+.gauge-lang { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-top: 5px; border: 0; border-radius: 20px; background: transparent; color: #d3e4e2; font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: .8px; cursor: pointer; text-shadow: 0 1px 2px rgb(0 12 16 / .45); transition: color .15s, background .15s; }
+.gauge-lang::before { content: ''; position: absolute; left: 10px; right: 10px; top: -5px; height: 1px; background: rgb(255 255 255 / .16); }
+.gauge-lang:hover { color: #fff; background: rgb(255 255 255 / .09); }
+.gauge-lang:focus-visible { outline: 2px solid rgb(127 214 194 / .6); outline-offset: 0; }
+.gauge a[aria-current] { color: #fff; background: linear-gradient(180deg, rgb(255 255 255 / .24), rgb(255 255 255 / .1)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 0 0 1px rgb(255 255 255 / .07), 0 4px 12px rgb(0 10 16 / .2); }
+.gauge a[aria-current]::before { content: ''; position: absolute; left: -9px; top: 11px; bottom: 11px; width: 3px; border-radius: 0 3px 3px 0; background: var(--buoy); box-shadow: 0 0 10px rgb(255 122 51 / .6); }
+@media (max-width: 1023px) {
+  .gauge { left: 50%; top: auto; bottom: 14px; transform: translateX(-50%); flex-direction: row; }
+  .gauge-water { top: 0; right: auto; height: auto; width: calc(10px + var(--depth, 0) * (100% - 10px)); -webkit-mask: none; mask: none; animation: none; transition: width .25s ease-out; }
+  .gauge a[aria-current]::before { left: 11px; right: 11px; top: auto; bottom: -9px; width: auto; height: 3px; border-radius: 3px 3px 0 0; }
+  .gauge-lang { margin: 0 0 0 5px; }
+  .gauge-lang::before { left: -5px; right: auto; top: 10px; bottom: 10px; width: 1px; height: auto; }
+}
+
+/* Under the surface */
+.underwater { padding-bottom: 140px; background: linear-gradient(180deg, #081d25 0, #071a22 35%, var(--abyss) 80%); }
+.section { padding-top: 120px; scroll-margin-top: 8px; }
+.section-head { max-width: 640px; margin-bottom: 36px; }
+.section-head h2 { margin: 0; font-family: var(--font-display); font-size: clamp(42px, 5vw, 62px); font-weight: 800; line-height: .95; }
+.section-head p { margin: 14px 0 0; color: #b3cbc9; font-size: 16px; line-height: 1.6; }
+.section-head a, .install-step p a { color: var(--seafoam); text-underline-offset: 3px; }
+
+/* Install: the steps on the left, and a Mac window floating on the waterline that shows the step being read. */
+.install { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-areas: 'head head' 'steps stage'; column-gap: 72px; align-items: start; }
+.install .section-head { grid-area: head; }
+.install-steps { grid-area: steps; margin: 0; padding: 0; list-style: none; }
+.install-step { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 18px; align-content: start; min-height: max(300px, 42vh); }
+.install-step:last-child { min-height: 0; }
+.install-step h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 28px; font-weight: 750; line-height: 1.05; transition: color .3s; }
+.install-step p { margin: 8px 0 0; max-width: 46ch; color: #b3cbc9; font-size: 15.5px; line-height: 1.6; transition: color .3s; }
+
+/* The numerals carry the hero's waterline: dry above, seafoam below. */
+.tide { --tide: 56%; --tide-air: var(--foam); --tide-sea: rgb(127 214 194 / .62); position: relative; display: inline-block; background: linear-gradient(180deg, var(--tide-air) var(--tide), var(--tide-sea) var(--tide)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tide::after { content: ''; position: absolute; left: -.06em; right: -.06em; top: var(--tide); height: .12em; translate: 0 -50%; background: var(--wave-line) 0 50% / auto 100% repeat-x; opacity: var(--tide-line, 1); }
+.step-number { align-self: start; justify-self: center; font-family: var(--font-display); font-size: 68px; font-weight: 800; line-height: .82; padding-top: 4px; }
+
+.step-download { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+.step-download .download-button { min-height: 54px; font-size: 21px; }
+.install-step .step-download p { margin: 0; color: var(--silt); font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.install-step .step-status { margin: 14px 0 0; font-size: 13px; }
+
+/* The stage: one window per step stacked in place, crossfading as the reading moves down. */
+.install-stage { grid-area: stage; position: sticky; top: max(32px, calc(50vh - 250px)); display: grid; }
+.stage-scene { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+.stage-scene[data-current] { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.install-stage .screen { -webkit-box-reflect: below 2px linear-gradient(transparent 66%, rgb(255 255 255 / .13)); }
+.stage-water { grid-area: 1 / 1; align-self: end; height: 16px; margin: 0 -28px -8px; background: var(--wave-line) 0 0 / 240px 16px repeat-x; pointer-events: none; }
+.step-screen { display: none; }
+
+@media (min-width: 1080px) {
+  .install-step:not([data-current]) h3 { color: #8aa3a6; }
+  .install-step:not([data-current]) p { color: #6f8b8f; }
+  .install-step:not([data-current]) .step-number { --tide-air: rgb(147 173 176 / .38); --tide-sea: rgb(127 214 194 / .2); --tide-line: .35; }
+}
+@media (max-width: 1079px) {
+  .install { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'steps'; }
+  .install-stage { display: none; }
+  .install-step { min-height: 0; padding-bottom: 64px; }
+  .install-step:last-child { padding-bottom: 0; }
+  .step-screen { display: block; grid-column: 2; max-width: 560px; margin-top: 24px; }
+}
+@media (max-width: 599px) {
+  .install-step { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+  .step-number { font-size: 50px; }
+  .install-step h3 { font-size: 25px; }
+  .step-screen { grid-column: 1 / -1; }
+}
+
+/* Scenes (InstallScenes.tsx): Mac windows sized in em on the window's own width. */
+.screen-wrap { container-type: inline-size; }
+.screen { overflow: hidden; border-radius: .9em; background: #0b2630; color: var(--foam); font-size: 2.2cqw; line-height: 1.3; box-shadow: inset 0 0 0 1px rgb(232 243 241 / .12), 0 2em 4em rgb(0 8 12 / .45); }
+.step-screen .screen { font-size: min(3cqw, 15px); }
+.screen-bar { position: relative; display: flex; align-items: center; gap: .45em; height: 2.3em; padding: 0 .9em; background: rgb(232 243 241 / .05); border-bottom: 1px solid rgb(232 243 241 / .08); }
+.screen-bar i { width: .7em; height: .7em; border-radius: 50%; background: rgb(232 243 241 / .2); }
+.screen-bar span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--silt); font-size: .8em; font-weight: 600; }
+.screen-body { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.step-screen .screen-body { aspect-ratio: 3 / 2; }
+.sc-pointer { position: absolute; width: 1.15em; height: auto; transform-origin: 0 0; filter: drop-shadow(0 .1em .15em rgb(0 0 0 / .4)); }
+[data-play] .sc-anyway .sc-pointer, [data-play] .sc-pick .sc-pointer, [data-play] .sc-play .sc-pointer { animation: sc-point 3.6s cubic-bezier(.4, 0, .2, 1) .4s infinite; }
+@keyframes sc-point { 0% { translate: 4em 4.5em; opacity: 0; } 10% { opacity: 1; } 42% { translate: 0 0; scale: 1; } 47% { scale: .82; } 53%, 100% { translate: 0 0; scale: 1; opacity: 1; } }
+
+/* 1. The .dmg window: drag the app onto Applications. */
+.sc-dmg { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; height: 100%; padding: 0 7%; background: radial-gradient(90% 70% at 50% 120%, rgb(127 214 194 / .16), transparent 70%), linear-gradient(180deg, #0f2f39, #0a222b); }
+.sc-dmg figure { display: grid; justify-items: center; gap: .6em; margin: 0; font-size: .9em; font-weight: 600; }
+.sc-dmg figure img { width: 8em; height: 8em; }
+.sc-folder { position: relative; display: grid; place-items: center; width: 9.1em; height: 8em; }
+.sc-folder > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc-folder > svg + svg { position: relative; width: 3em; height: 3em; margin-top: 1.2em; color: #2b6f66; }
+.sc-arrow { width: 100%; height: auto; margin-top: -2.2em; fill: none; stroke: var(--seafoam); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sc-arrow path:first-child { stroke-dasharray: 2 7; }
+.sc-drag { position: absolute; left: 20.4%; top: calc(50% - .81em); translate: -50% -50%; opacity: 0; pointer-events: none; }
+.sc-drag > div { position: relative; }
+.sc-drag img { width: 7.2em; height: 7.2em; opacity: .7; }
+.sc-drag .sc-pointer { left: 58%; top: 58%; }
+[data-play] .sc-drag { animation: sc-drag 4s cubic-bezier(.5, 0, .3, 1) .4s infinite; }
+[data-play] .sc-drag > div { animation: sc-lift 4s ease-in-out .4s infinite; }
+[data-play] .sc-folder { animation: sc-bump 4s ease-out .4s infinite; }
+@keyframes sc-drag { 0% { left: 20.4%; opacity: 0; } 8%, 14% { left: 20.4%; opacity: 1; } 60% { left: 79.6%; opacity: 1; scale: 1; } 68%, 100% { left: 79.6%; opacity: 0; scale: .6; } }
+@keyframes sc-lift { 0%, 14% { translate: 0 0; } 37% { translate: 0 -2.2em; } 60%, 100% { translate: 0 0; } }
+@keyframes sc-bump { 0%, 60% { scale: 1; } 66% { scale: 1.1; } 76%, 100% { scale: 1; } }
+
+/* 2 and 4. System Settings and the folder picker share the macOS sidebar. */
+.sc-prefs, .sc-open { display: grid; grid-template-columns: 34% minmax(0, 1fr); height: 100%; background: #0c2630; }
+.sc-open { grid-template-columns: 30% minmax(0, 1fr); }
+.sc-side { display: flex; flex-direction: column; gap: .15em; padding: .9em .6em; overflow: hidden; background: rgb(232 243 241 / .035); border-right: 1px solid rgb(232 243 241 / .07); color: #b3cbc9; font-size: .78em; }
+.sc-side > span { display: flex; align-items: center; gap: .55em; min-height: 2em; padding: 0 .5em; border-radius: .45em; white-space: nowrap; }
+.sc-side > span[data-on] { background: rgb(127 214 194 / .22); color: var(--foam); }
+.sc-side > span > svg { width: 1.2em; height: 1.2em; color: var(--seafoam); }
+.sc-side b { display: grid; place-items: center; width: 1.35em; height: 1.35em; flex: none; border-radius: .35em; }
+.sc-side b svg { width: .95em; height: .95em; color: #fff; }
+.sc-side small { padding: .2em .55em .3em; color: var(--silt); font-size: .85em; font-weight: 600; }
+.sc-side .sc-search { margin-bottom: .5em; background: rgb(232 243 241 / .07); color: var(--silt); }
+.sc-side .sc-search svg { width: 1.05em; height: 1.05em; color: inherit; }
+.sc-pane { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.sc-prefs .sc-pane { padding: 1.3em 1.5em; }
+.sc-pane-title { margin-bottom: .8em; font-size: 1.15em; font-weight: 700; }
+.sc-group { padding: 0 1em; border-radius: .7em; background: rgb(232 243 241 / .05); box-shadow: inset 0 0 0 1px rgb(232 243 241 / .07); font-size: .82em; }
+.sc-group > div { display: flex; align-items: center; justify-content: space-between; gap: 1.2em; padding: .9em 0; }
+.sc-group > div + div { border-top: 1px solid rgb(232 243 241 / .07); }
+.sc-muted { color: var(--silt); white-space: nowrap; }
+.sc-anyway { position: relative; flex: none; padding: .45em .9em; border-radius: .45em; background: rgb(232 243 241 / .16); font-weight: 600; white-space: nowrap; box-shadow: 0 0 0 .22em rgb(127 214 194 / .5); }
+.sc-anyway .sc-pointer { left: 62%; top: 62%; }
+[data-play] .sc-anyway { animation: sc-ring 3.6s ease .4s infinite; }
+@keyframes sc-ring { 0%, 44% { box-shadow: 0 0 0 0 rgb(127 214 194 / 0); scale: 1; } 48% { scale: .95; } 54%, 100% { box-shadow: 0 0 0 .22em rgb(127 214 194 / .5); scale: 1; } }
+.sc-open .sc-pane { font-size: .82em; }
+.sc-path { display: flex; align-items: center; gap: .5em; height: 2.7em; padding: 0 1em; border-bottom: 1px solid rgb(232 243 241 / .07); color: var(--silt); }
+.sc-path svg { width: 1.1em; height: 1.1em; }
+.sc-path b { margin-left: .4em; color: var(--foam); font-weight: 700; }
+.sc-files { flex: 1; display: flex; flex-direction: column; gap: .15em; padding: .6em; }
+.sc-files > span { position: relative; display: flex; align-items: center; gap: .6em; height: 2.3em; padding: 0 .6em; border-radius: .45em; white-space: nowrap; }
+.sc-files svg:not(.sc-pointer) { width: 1.35em; height: 1.35em; color: var(--seafoam); }
+.sc-files > [data-dim] { color: var(--silt); }
+.sc-files > [data-dim] svg { color: var(--silt); }
+.sc-pick { background: rgb(127 214 194 / .26); }
+.sc-pick .sc-pointer { left: 46%; top: 58%; }
+[data-play] .sc-pick { animation: sc-select 3.6s .4s infinite; }
+@keyframes sc-select { 0%, 46% { background: transparent; } 50%, 100% { background: rgb(127 214 194 / .26); } }
+.sc-actions { display: flex; justify-content: flex-end; gap: .6em; padding: .8em 1em; border-top: 1px solid rgb(232 243 241 / .07); }
+.sc-actions span { padding: .45em 1.1em; border-radius: .45em; background: rgb(232 243 241 / .1); font-weight: 600; }
+.sc-actions [data-primary] { background: var(--seafoam); color: var(--abyss); }
+
+/* 3. The launcher's sign-up screen. */
+.sc-auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1.5em; height: 100%; padding: 0 2.2em; background: radial-gradient(80% 90% at 0% 100%, rgb(127 214 194 / .12), transparent 65%), linear-gradient(180deg, #0f2f39, #08202a); }
+.sc-season { font-family: var(--font-display); font-size: 4.8em; font-weight: 800; line-height: .86; text-transform: uppercase; }
+.sc-auth .sc-season .tide { display: block; width: max-content; }
+.sc-card { display: flex; flex-direction: column; gap: .6em; padding: 1.2em 1.3em 1.3em; border-radius: 1em; background: rgb(6 22 29 / .62); box-shadow: inset 0 0 0 1px rgb(232 243 241 / .1), 0 1em 2em rgb(0 8 12 / .3); font-size: .78em; }
+.sc-brand { display: flex; align-items: center; gap: .45em; font-size: .85em; font-weight: 780; letter-spacing: .12em; }
+.sc-brand img { width: 1.8em; height: 1.8em; }
+.sc-brand b { color: var(--seafoam); font-weight: inherit; }
+.sc-card-title { margin: .1em 0 .2em; font-family: var(--font-display); font-size: 1.75em; font-weight: 750; line-height: 1; }
+.sc-field { display: grid; gap: .3em; color: var(--silt); font-size: .92em; font-weight: 600; }
+.sc-field > span + span { display: flex; align-items: center; height: 2.3em; padding: 0 .7em; border-radius: .5em; background: rgb(232 243 241 / .06); box-shadow: inset 0 0 0 1px rgb(232 243 241 / .12); color: rgb(232 243 241 / .34); font-weight: 500; letter-spacing: .05em; }
+.sc-field[data-focus] > span + span { box-shadow: inset 0 0 0 1.5px var(--seafoam), 0 0 0 .25em rgb(127 214 194 / .14); }
+.sc-field i { width: 1px; height: 1.15em; margin-right: .15em; background: var(--seafoam); }
+[data-play] .sc-field i { animation: blink 1.1s steps(1) infinite; }
+.sc-submit { display: grid; place-items: center; height: 2.4em; margin-top: .3em; padding-top: .1em; border-radius: .5em; background: var(--buoy); color: var(--buoy-ink); font-family: var(--font-display); font-size: 1.15em; font-weight: 800; text-transform: uppercase; }
+
+/* 5. The launcher's home: the same sea as the hero, and Jouer. */
+.sc-home { position: relative; height: 100%; background: linear-gradient(180deg, rgb(8 29 37 / 0) 30%, rgb(8 29 37 / .55) 62%, rgb(8 29 37 / .95)), url('/assets/ocean.png') 24% 42% / cover no-repeat; }
+.sc-rail { position: absolute; left: 1em; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: .25em; padding: .35em; border-radius: 1.4em; background: rgb(6 22 29 / .45); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.sc-rail svg { width: 2.1em; height: 2.1em; padding: .48em; border-radius: 1.05em; color: #d3e4e2; }
+.sc-rail svg[data-on] { background: rgb(255 255 255 / .2); color: #fff; }
+.sc-home .sc-season { position: absolute; left: 1.1em; bottom: .5em; font-size: 4.4em; white-space: nowrap; }
+.sc-launch { position: absolute; right: 1.6em; bottom: 1.5em; display: grid; justify-items: center; gap: .45em; }
+.sc-play { position: relative; display: flex; align-items: center; gap: .45em; height: 2.3em; padding: .12em 1.3em 0; border-radius: .42em; background: var(--buoy); color: var(--buoy-ink); font-family: var(--font-display); font-size: 1.55em; font-weight: 800; text-transform: uppercase; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 .5em 1.2em rgb(255 122 51 / .2); }
+.sc-play svg:not(.sc-pointer) { width: .8em; height: .8em; margin-top: -.1em; }
+.sc-play .sc-pointer { left: 66%; top: 64%; width: .75em; }
+.sc-launch small { color: #b3cbc9; font-size: .78em; font-weight: 600; }
+[data-play] .sc-play { animation: sc-press 3.6s .4s infinite; }
+@keyframes sc-press { 0%, 44% { scale: 1; } 48% { scale: .96; } 54%, 100% { scale: 1; } }
+
+/* On a phone the windows lose their sidebars and keep what the step is about. */
+@container (max-width: 520px) {
+  .sc-prefs, .sc-open { grid-template-columns: minmax(0, 1fr); }
+  .sc-side, .sc-rail, .sc-auth .sc-season { display: none; }
+  .sc-auth { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .sc-card { width: 86%; }
+  .sc-home .sc-season { left: .3em; }
+}
+
+/* Questions */
+.questions { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 72px; align-items: start; }
+.questions .section-head { position: sticky; top: 32px; }
+@media (max-width: 899px) {
+  .questions { grid-template-columns: minmax(0, 1fr); }
+  .questions .section-head { position: static; margin-bottom: 20px; }
+}
+
+/* Seabed */
+.seabed { position: relative; isolation: isolate; padding: 64px 0 48px; }
+.seabed::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #030d11; -webkit-mask: var(--wave-fill) 0 0 / 240px 16px repeat-x, linear-gradient(#000 0 0) 0 15px / 100% calc(100% - 15px) no-repeat; mask: var(--wave-fill) 0 0 / 240px 16px repeat-x, linear-gradient(#000 0 0) 0 15px / 100% calc(100% - 15px) no-repeat; }
+.seabed-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: start; }
+.seabed-note { margin: 12px 0 0; color: var(--silt); font-size: 14px; }
+.seabed-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.seabed-legal { grid-column: 1 / -1; margin: 16px 0 0; padding-top: 20px; border-top: 1px solid rgb(232 243 241 / .07); color: rgb(147 173 176 / .8); font-size: 12.5px; line-height: 1.6; }
+@media (max-width: 1023px) { .seabed { padding-bottom: 112px; } }
+@media (max-width: 640px) { .seabed-inner { grid-template-columns: minmax(0, 1fr); } .seabed-links { margin-left: -12px; } }

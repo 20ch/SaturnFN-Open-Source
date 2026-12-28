@@ -1,8 +1,12 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 const { PERFORMANCE_CVARS, displayRefreshRate, performanceMode, canReusePerformanceClient, performanceClientEnvironment, performanceHostArguments } = require('../Tools/Lobby/performance');
 
+const host = path.join(__dirname, '../Binaries/Mac/FortExternalServer');
 
 test('Performance is opt-in and old client metadata counts as standard', () => {
   assert.equal(performanceMode({ SATURN_PERFORMANCE_MODE: '1' }), true);
@@ -73,6 +77,13 @@ test('the other players keep Fortnite\'s animation budget, so they do not move i
   // At 1.0 ms (Fortnite: 1.5 ms) the allocator skipped most of their animation frames under Rosetta.
   assert.equal(PERFORMANCE_CVARS['a.Budget.BudgetMs'], undefined);
   assert.equal(PERFORMANCE_CVARS['a.Budget.Enabled'], undefined);
+});
+
+test('the native host accepts the whole profile and refuses anything but dotted variables with numbers', { skip: !fs.existsSync(host) && 'host not built' }, () => {
+  const run = (...args) => spawnSync(host, [...args, '--help'], { encoding: 'utf8' });
+  assert.equal(run(...Object.entries(PERFORMANCE_CVARS).flatMap(([name, value]) => ['--client-cvar', `${name}=${value}`])).status, 0);
+  for (const value of ['open=1', 'exit=1', 'r.X=1;quit', 'r.X=', '=1', 'r.=1', 'r.X=abc', 'r.X=1.2.3', 'r.X=1-2', 'r.X=5.'])
+    assert.match(run('--client-cvar', value).stderr, /Invalid client console variable/, value);
 });
 
 test('the frame cap follows the main display, 60 FPS when it is unknown', () => {

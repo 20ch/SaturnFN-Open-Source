@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "Pickaxe_ID_508_HistorianMale_6BQSW",
+  "type": "pickaxe",
+  "recipe": "leviathan",
+  "pakName": "z_SaturnPickaxes_P.pak",
+  "source": { "version": "17.40", "changelist": 17269705, "platform": "Windows", "nativeMeshOffset": 3984 },
+  "target": { "version": "13.40", "changelist": 14190742, "platform": "Mac" },
+  "forbiddenPaths": ["Pickaxe_17", "Pickaxe-17", "Megalodon"],
+  "shaderExperiment": {
+    "sourceMaster": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Materials/M_HistorianMale",
+    "sourceMaterials": [
+      "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Materials/M_HistorianMale_Inst",
+      "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/M_Pickaxe_HistorianMale_Ice",
+      "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/MI_Pickaxe_HistorianMale_Ice",
+      "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/MI_Pickaxe_HistorianMale_Glow"
+    ]
+  },
+  "item": {
+    "source": "Athena/Items/Cosmetics/Pickaxes/Pickaxe_ID_508_HistorianMale_6BQSW",
+    "template": "Athena/Items/Cosmetics/Pickaxes/Pickaxe_ID_342_GummiMale1H",
+    "series": "saturnfn",
+    "sourceLocalizationTarget": "Fortnite_locchunk10",
+    "omittedTags": ["Cosmetics.UserFacingFlags.BuiltInEmote"]
+  },
+  "mesh": {
+    "template": "Weapons/FORT_Melee/Pickaxe_17/Meshes/Pickaxe_17",
+    "source": "Weapons/FORT_Melee/Pickaxe_HistorianMale/Meshes/Historian_Male_Axe",
+    "material": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Materials/M_HistorianMale_Inst"
+  },
+  "textures": [
+    { "source": "Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_D", "template": "Weapons/FORT_Melee/Pickaxe_17/Textures/T_Pickaxe_17_D", "format": "PF_DXT1", "srgb": true },
+    { "source": "Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_N", "template": "Weapons/FORT_Melee/Pickaxe_17/Textures/T_Pickaxe_17_N", "format": "PF_BC5", "srgb": false },
+    { "source": "Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_S", "template": "Weapons/FORT_Melee/Pickaxe_17/Textures/T_Pickaxe_17_S", "format": "PF_DXT1", "srgb": false },
+    { "source": "Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_E", "template": "Weapons/FORT_Melee/Pickaxe_17/Textures/T_Pickaxe_17_D", "format": "PF_DXT1", "srgb": false },
+    { "source": "Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_FX", "template": "Weapons/FORT_Melee/Pickaxe_17/Textures/T_Pickaxe_17_S", "format": "PF_DXT1", "srgb": false },
+    { "source": "UI/Foundation/Textures/Icons/Weapons/Items/T-Icon-Pickaxes-HistorianPickaxe", "template": "UI/Foundation/Textures/Icons/Weapons/Items/T-Icon-Pickaxes-Pickaxe-17-SK-Pickaxe-17", "format": "PF_DXT5", "srgb": true },
+    { "source": "UI/Foundation/Textures/Icons/Weapons/Items/T-Icon-Pickaxes-HistorianPickaxe-L", "template": "UI/Foundation/Textures/Icons/Weapons/Items/T-Icon-Pickaxes-Pickaxe-17-SK-Pickaxe-17-L", "format": "PF_DXT5", "srgb": true }
+  ],
+  "material": {
+    "template": "Weapons/FORT_Melee/Pickaxe_Frost_Mystery_1h/Skins/FrostMystery_Blue/Materials/MI_Pickaxe_FrostMystery_Blue",
+    "path": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Materials/M_HistorianMale_Inst",
+    "textureMappings": {
+      "/Game/Weapons/FORT_Melee/Pickaxe_Frost_Mystery_1h/Skins/FrostMystery_Blue/Textures/T_Pickaxe_Frost_Mystery_Blue_D": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_D",
+      "/Game/Weapons/FORT_Melee/Pickaxe_Frost_Mystery_1h/Skins/FrostMystery_Blue/Textures/T_Pickaxe_Frost_Mystery_Blue_N": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_N",
+      "/Game/Weapons/FORT_Melee/Pickaxe_Frost_Mystery_1h/Skins/FrostMystery_Blue/Textures/T_Pickaxe_Frost_Mystery_Blue_S": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_S",
+      "/Game/Weapons/FORT_Melee/Pickaxe_Frost_Mystery_1h/Skins/FrostMystery_Blue/Textures/T_Pickaxe_Frost_Mystery_Blue_E": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_E",
+      "/Game/Weapons/FORT_Melee/Pickaxe_Frost_Mystery_1h/Skins/FrostMystery_Blue/Textures/T_Pickaxe_Frost_Mystery_Blue_FX": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Textures/T_Historian_Male_FX"
+    },
+    "vectorParameters": { "EmissiveMultiplier": [3.5, 5.249998092651367, 7, 1], "EmissiveColor": [0.10208400338888168, 0.2510420083999634, 0.4000000059604645, 1] },
+    "scalarParameters": { "Galaxy_GlobalBrightness": 0, "Panning Emissive_Use Diffuse Map as Base Color (Otherwise Black)": 1 }
+  },
+  "actor": {
+    "template": "Weapons/FORT_Melee/Blueprints/B_Athena_Pickaxe_Generic",
+    "path": "/Game/Weapons/FORT_Melee/Blueprints/Impact/B_Athena_Pickaxe_HIstorianMale",
+    "mesh": "/Game/Weapons/FORT_Melee/Pickaxe_HistorianMale/Meshes/Historian_Male_Axe",
+    "componentTags": ["PickaxeOwned"],
+    "references": {
+      "/Game/Animation/Game/MainPlayer/AnimAssets/Melee_AnimAsset": "/Game/Animation/Game/MainPlayer/AnimAssets/Historian_AnimAsset",
+      "/Game/Animation/Game/MainPlayer/Montages/Melee/Melee_Equip": "/Game/Animation/Game/MainPlayer/Combat/Melee/OneHanded/sythe/Tapas1H_Pickaxe_Equip_CMM_M"
+    }
+  },
+  "ability": {
+    "template": "Athena/Items/Weapons/Abilities/GAB_Melee_CandyAppleSour_ImpactCombo_Athena",
+    "path": "/Game/Athena/Items/Weapons/Abilities/GAB_Melee_Sythe_ImpactCombo_Athena",
+    "templateMontage": "/Game/Animation/Game/MainPlayer/Combat/Melee/OneHanded/CAS/CAS_Pickaxe_Harvesting_Combo_CMM_M",
+    "montage": "/Game/Animation/Game/MainPlayer/Combat/Melee/OneHanded/sythe/Sythe_Pickaxe_Harvesting_Combo_CMM_M"
+  },
+  "stance": {
+    "template": "Animation/Game/MainPlayer/AnimAssets/Ashton_Turbo_AnimAsset",
+    "path": "/Game/Animation/Game/MainPlayer/AnimAssets/Historian_AnimAsset",
+    "swimmingOverrides": {
+      "SwimTargetingPose": { "path": "/Game/Animation/Game/MainPlayer/Swimming/OneHand_Melee/DirectionalMovement/OneHandMelee_Swim_Idle_Pose", "class": "AnimSequence" },
+      "SwimNonTargetingPose": { "path": "/Game/Animation/Game/MainPlayer/Swimming/OneHand_Melee/DirectionalMovement/OneHandMelee_Swim_Idle_Pose", "class": "AnimSequence" },
+      "SwimJogAdditiveBlendSpace": { "path": "/Game/Animation/Game/MainPlayer/Swimming/ConsumableSmall/ConsumableSmall_Swim_NonTargeted_Additive_BS", "class": "BlendSpace" },
+      "SwimIdleNoise": { "path": "/Game/Animation/Game/MainPlayer/Swimming/ConsumableSmall/ConsumableSmall_Swim_Idle_NonTargeted_CMM", "class": "AnimSequence" }
+    }
+  },
+  "weapon": { "template": "Athena/Items/Weapons/WID_Harvest_Pickaxe_BuffCatMale1H", "source": "Athena/Items/Weapons/WID_Harvest_Pickaxe_HIstorianMale", "path": "/Game/Athena/Items/Weapons/WID_Harvest_Pickaxe_HIstorianMale" },
+  "animations": {
+    "sourceDirectory": "Animation/Game/MainPlayer/Combat/Melee/OneHanded/sythe",
+    "skeleton": "Characters/Player/Male/Male_Avg_Base/Fortnite_M_Avg_Player_Skeleton",
+    "normalTemplate": "Animation/Game/MainPlayer/Combat/Melee/TwoHanded/WideGrip/UpperBody/TwoHanded_Loop_Swing1_InMotion_120fps",
+    "additiveTemplate": "Animation/Game/MainPlayer/Combat/Melee/DualWield/Crouch_DualWield_Harvesting_Swing1_HipAdditive",
+    "comboTemplate": "Animation/Game/MainPlayer/Combat/Melee/OneHanded/CAS/CAS_Pickaxe_Harvesting_Combo_CMM_M",
+    "equipTemplate": "Animation/Game/MainPlayer/Combat/Melee/OneHanded/CAS/CAS_Pickaxe_Equip_CMM_M"
+  },
+  "audio": {
+    "sourceDirectory": "Athena/Sounds/Weapons/Pickaxes/Historian",
+    "destinationDirectory": "Athena/Sounds/Weapons/PickAxes/Historian",
+    "groups": [
+      { "name": "Swing", "count": 6, "cue": "PA_Historian_Swing_Cue_01", "templateWave": "Athena/Sounds/Weapons/PickAxes/PA_Megalodon_Swing_01", "templateCue": "Athena/Sounds/Weapons/PickAxes/PickAxe_Megalodon_Swing_Athena_Cue" },
+      { "name": "Impact", "count": 5, "waveIndices": [2,3,4,5,6], "cueIndices": [2,3,4,5,6], "cue": "PA_Historian_Impact_Cue", "templateWave": "Athena/Sounds/Weapons/PickAxes/PA_Megalodon_Impact_01", "templateCue": "Sounds/Fort_Impact_Sounds/Flesh/Player_Impact_PA_Megalodon_Cue" },
+      { "name": "Ready", "count": 1, "cue": "PA_Historian_Ready_Cue", "templateWave": "Athena/Sounds/Weapons/PickAxes/PA_Megalodon_Swing_01", "templateCue": "Athena/Sounds/Weapons/PickAxes/PickAxe_Megalodon_Ready_Athena_Cue" }
+    ]
+  },
+  "effects": {
+    "mode": "native-13-adapter",
+    "systems": [
+      { "template": "Weapons/FORT_Melee/Pickaxe_Celestial_Female_1h/FX/NS_Celestial_F_Idle", "path": "Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/NS_Pickaxe_HistorianMale_Idle" },
+      { "template": "Weapons/FORT_Melee/Pickaxe_Celestial_Female_1h/FX/NS_Celestial_F_Swing", "path": "Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/NS_Pickaxe_HistorianMale_Swing" },
+      { "template": "Weapons/FORT_Melee/Pickaxe_Celestial_Female_1h/FX/NS_Celestial_F_AnimTrail", "path": "Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/NS_Pickaxe_HistorianMale_AnimTrail" },
+      { "template": "Weapons/FORT_Melee/Pickaxe_Celestial_Female_1h/FX/NS_Celestial_Impacts", "path": "Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/NS_Pickaxe_HistorianMale_Impact" },
+      { "template": "Weapons/FORT_Melee/Pickaxe_Celestial_Female_1h/FX/NS_Celestial_F_Idle", "path": "Weapons/FORT_Melee/Pickaxe_HistorianMale/FX/NS_Pickaxe_HistorianMale_Frontend_V2" }
+    ]
+  }
+}

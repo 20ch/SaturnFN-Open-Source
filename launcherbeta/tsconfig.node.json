@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023", "DOM"], "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "noEmit": true, "skipLibCheck": true, "esModuleInterop": true,
+    "resolveJsonModule": true, "isolatedModules": true, "types": ["node"], "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/renderer/src/*"], "@shared/*": ["../Launcher/src/shared/*"], "@beta/*": ["src/shared/*"],
+      "electron": ["node_modules/electron"], "yauzl": ["node_modules/@types/yauzl/index.d.ts"]
+    }
+  },
+  "include": ["src/main/**/*", "src/preload/**/*", "src/shared/**/*", "*.mts"]
+}

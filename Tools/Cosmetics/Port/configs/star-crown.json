@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "Pickaxe_SaturnFN_StarCrown",
+  "type": "pickaxe",
+  "recipe": "star-crown",
+  "source": { "generated": true },
+  "target": { "version": "13.40", "platform": "Mac", "changelist": 14190742 },
+  "audio": false,
+  "animations": false,
+  "series": "saturnfn",
+  "name": { "fr": "Couronne astrale", "en": "Star Crown" },
+  "description": {
+    "fr": "Chaque étoile marque une victoire.",
+    "en": "Every star marks a victory."
+  },
+  "base": {
+    "pak": "Saved/Cosmetics/Skeleton/z_SaturnCosmetics_P.pak",
+    "sha256": "2131abf865d73452f8bf175fb102c838c1873fc420ff59694b92d615c9f4acf1"
+  },
+  "dependencies": [{
+    "pak": "Saved/Lobby/Runtime/FortniteGame/Content/Paks/z_SaturnCosmeticsData_P.pak",
+    "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+  }],
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnStarCrownData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnStarCrownData_P.json"
+  }
+}

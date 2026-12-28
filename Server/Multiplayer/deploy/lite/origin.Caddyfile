@@ -1,0 +1,19 @@
+{
+	admin off
+	auto_https off
+}
+https://lite-origin.saturnfn.invalid:8446 {
+	bind 127.0.0.1
+	tls /opt/saturnfn-lite/origin.crt /opt/saturnfn-lite/origin.key
+	@images {
+		remote_ip 127.0.0.1
+		method GET HEAD
+		path_regexp lite ^/lite/13[.]40-r2/Saturn(1340P[023456]|FN1340Compact)[.]dmg$
+	}
+	handle @images {
+		root * /srv/saturnfn-lite/public
+		header Content-Type application/octet-stream
+		file_server
+	}
+	respond 404
+}

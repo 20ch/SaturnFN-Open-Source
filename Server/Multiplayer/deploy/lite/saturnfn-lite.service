@@ -1,0 +1,28 @@
+[Unit]
+Description=SaturnFN Lite read-only image origin
+After=network-online.target
+
+[Service]
+User=saturn-lite
+Group=saturn-lite
+ExecStart=/opt/saturnfn-lite/dist/usr/bin/caddy run --config /opt/saturnfn-lite/origin.Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+LimitCORE=0
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=120%
+MemoryMax=512M
+Environment=HOME=/run/saturnfn-lite
+RuntimeDirectory=saturnfn-lite
+
+[Install]
+WantedBy=multi-user.target

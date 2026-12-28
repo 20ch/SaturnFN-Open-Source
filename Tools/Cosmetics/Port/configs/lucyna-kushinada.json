@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "LucynaKushinada",
+  "type": "skin",
+  "recipe": "outfit43",
+  "portRoot": "/Game/SaturnFN/LucynaKushinada/",
+  "shaderExperiment": {
+    "sourceMaster": "/Game/Global/Materials/Character_Parent_2023/Anime_Parent_2023/M_AnimeShader_2023",
+    "sourceMaterials": [
+      "/Game/Global/Materials/Character_Parent_2023/Anime_Parent_2023/MI_AnimeShader_2023_Default",
+      "/Game/Global/Materials/Character_Parent_2023/Anime_Parent_2023/M_AnimeOutline_InvHull_2023",
+      "/Game/Global/Materials/Character_Parent_2023/Anime_Parent_2023/MI_AnimeOutline_InvHull_2023_Default",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Materials/MI_FaithPerch_FaceAcc",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Materials/MI_FaithPerch_Head",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Materials/MI_FaithPerch_Body",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Materials/MI_FaithPerch_FaceAcc_InvHullOutline",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Materials/MI_FaithPerch_Head_InvHullOutline",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Materials/MI_FaithPerch_Body_InvHullOutline",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch_Cruise/Materials/MI_FaithPerch_Cruise_Jacket",
+      "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch_Cruise/Materials/MI_FaithPerch_Cruise_Jacket_InvHull"
+    ]
+  },
+  "source": {
+    "version": "43.11",
+    "changelist": 60803671,
+    "platform": "Windows",
+    "ioStoreOnly": true,
+    "containers": [
+      "pakchunk0-WindowsClient",
+      "pakchunk0ondemand-WindowsClient",
+      "pakchunk20-WindowsClient",
+      "pakchunk29-WindowsClient",
+      "pakchunk30-WindowsClient",
+      "pakchunk32-WindowsClient",
+      "pakchunk32ondemand-WindowsClient",
+      "pakchunk35-WindowsClient",
+      "pakchunk100fatiad-WindowsClient",
+      "pakchunk100ondemand-WindowsClient",
+      "pakchunk30ondemand-WindowsClient",
+      "pakchunk100iad-WindowsClient"
+    ],
+    "onDemand": {
+      "pakchunk100iad-WindowsClient": "https://download.epicgames.com/"
+    }
+  },
+  "target": {
+    "version": "13.40",
+    "changelist": 14190742,
+    "platform": "Mac",
+    "schema": "Saved/Cosmetics/schema13/schema13-full.jsonl"
+  },
+  "skins": [
+    {
+      "id": "Character_FaithPerch",
+      "name": "Lucyna Kushinada",
+      "iconSeason": "S42",
+      "styles": true,
+      "styleLobbyAnimations": true,
+      "headPoseAsset": "/BRCosmetics/Characters/Player/Female/Medium/Heads/F_MED_FaithPerch_Head/Meshes/F_MED_FaithPerch_Head_PoseAsset",
+      "rigidBodies": [
+        {
+          "part": "CP_Athena_Body_F_FaithPerch",
+          "baseBone": "root",
+          "physics": "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Meshes/F_MED_FaithPerch_Physics"
+        },
+        {
+          "part": "CP_Athena_Body_F_FaithPerch_Cruise",
+          "baseBone": "root",
+          "physics": "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch_Cruise/Meshes/F_MED_FaithPerch_Cruise_Physics",
+          "parameters": "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch_Cruise/Meshes/F_MED_FaithPerch_Cruise_Parameters"
+        },
+        {
+          "part": "CP_F_MED_FaithPerch_FaceAcc",
+          "baseBone": "root",
+          "physics": "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Meshes/Parts/F_MED_FaithPerch_FaceAcc_Physics",
+          "parameters": "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Meshes/Parts/F_MED_FaithPerch_FaceAcc_Parameters"
+        },
+        {
+          "part": "CP_F_MED_FaithPerch_FaceAcc",
+          "variant": "Stage2",
+          "baseBone": "root",
+          "physics": "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Meshes/Parts/F_MED_FaithPerch_Cruise_FaceAcc_Physics",
+          "parameters": "/BRCosmetics/Characters/Player/Female/Medium/Bodies/F_MED_FaithPerch/Meshes/Parts/F_MED_FaithPerch_FaceAcc_Cruise_Parameters"
+        }
+      ]
+    }
+  ],
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnLucynaKushinadaData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnLucynaKushinadaData_P.json"
+  },
+  "series": "saturnfn",
+  "base": {
+    "pak": "/Volumes/ExampleDrive/saturnfn-work/yeat/z_SaturnCosmetics_P.pak",
+    "sha256": "c1f9f977b8040e64255559aedfd8a69b19bdba6d851677a95597736ac2d67f53"
+  },
+  "dependencies": [
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/base/z_SaturnCosmeticsData_P.pak",
+      "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/z_SaturnPoloProdigyData_P.pak",
+      "sha256": "c4d9272d67bd584111023d6c4d3b054c484ae51332afa6467bca79e6fb2f9103",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnPoloProdigyData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/doki-doki/final/z_SaturnDokiDokiData_P.pak",
+      "sha256": "3eb0c4d4316b8792584267de583f785ef84f4d61d6cf22cbcaba122dd88c8285",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnDokiDokiData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/modern-emotes/build-tenue/z_SaturnModernEmotesData_1_P.pak",
+      "sha256": "2561e26b03a6f30ffa7c8f7fb487846c9c2910d3d2c695fd5b5225b4ce576e87",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnModernEmotesData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/iconic-kim-kardashian/fix-bassin/z_SaturnIconicKimKardashianData_P.pak",
+      "sha256": "445655ef53210aa73002962ebbdfc6e88919b96c13b7c0486ab09440cc4dcf23",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnIconicKimKardashianData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/camille/build/z_SaturnCamilleData_P.pak",
+      "sha256": "414386b154fcd5d5b047f65f05e760e7e163a21a3f5c848048fcefd7f36665ca",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCamilleData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/tung-tung-tung-sahur/fix-hero/z_SaturnTungTungTungSahurData_P.pak",
+      "sha256": "6a106f57dbe2cbbf81de785d8fad63b1aa04dce865f7966ec132f98a76e4c36a",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnTungTungTungSahurData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/yeat/z_SaturnYeatData_P.pak",
+      "sha256": "82f43617bb562240bf019b19d715c9614751b7d0afcb17aa5e421d673f28dda4",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnYeatData_P.json"
+    }
+  ],
+  "compatibility": {
+    "material": "/Game/Characters/Player/Female/Medium/Bodies/F_MED_TNTina/Materials/M_CharacterCartoon.M_CharacterCartoon",
+    "lobbyPawn": "/Game/Athena/PlayerPawn_Athena.PlayerPawn_Athena_C",
+    "lobbyAnimation": "/Game/Abilities/Player/Pawns/MenuScreen_Athena.MenuScreen_Athena_C",
+    "lobbyMontageTable": "/Game/Animation/Game/MainPlayer/Menu/MontageLookUpTables/MediumFemale.MediumFemale",
+    "headAnimation": "/Game/Characters/Player/Common/Fortnite_Base_Head/Fortnite_Base_Head_Export_Skeleton_AnimBP.Fortnite_Base_Head_Export_Skeleton_AnimBP_C",
+    "bodyAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/F_Med_Soldier_01_Skeleton_AnimBP.F_Med_Soldier_01_Skeleton_AnimBP_C",
+    "accessoryAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Skins/RedKnightCube/Meshes/F_MED_Red_Knight_Cube_FaceAcc_AnimBP.F_MED_Red_Knight_Cube_FaceAcc_AnimBP_C",
+    "rigidBodyAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_MED_Celestial_Hair/Meshes/Parts/F_MED_Celestial_Hair_AnimBP.F_MED_Celestial_Hair_AnimBP_C",
+    "outlines": true,
+    "sourceMorphs": true,
+    "sourcePhysicsAssets": true,
+    "materialOverrides": {
+      "MI_FaithPerch_Body": "/Game/Packages/Fortress_SharedMaterials/Base_Material/M_FN_Character_MASTER.M_FN_Character_MASTER",
+      "MI_FaithPerch_Body_InvHullOutline": "/Game/Packages/Fortress_SharedMaterials/Base_Material/M_FN_Character_MASTER.M_FN_Character_MASTER",
+      "MI_FaithPerch_Cruise_Jacket": "/Game/Packages/Fortress_SharedMaterials/Base_Material/M_FN_Character_MASTER.M_FN_Character_MASTER",
+      "MI_FaithPerch_Cruise_Jacket_InvHull": "/Game/Packages/Fortress_SharedMaterials/Base_Material/M_FN_Character_MASTER.M_FN_Character_MASTER"
+    },
+    "animateHead": true
+  }
+}

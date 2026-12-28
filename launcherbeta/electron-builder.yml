@@ -1,0 +1,29 @@
+appId: fn.saturn.launcher.beta
+productName: SaturnFN Beta
+artifactName: 'SaturnFN-Beta-${version}-${arch}.${ext}'
+copyright: SaturnFN
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+asar: true
+artifactBuildCompleted: ./scripts/check-archive.mjs
+extraResources:
+  - from: ../Launcher/resources/engine.zip
+    to: engine.zip
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  category: public.app-category.games
+  icon: build/icon.icns
+  identity: '-'
+  hardenedRuntime: false
+dmg:
+  title: SaturnFN Beta
+electronFuses:
+  runAsNode: true

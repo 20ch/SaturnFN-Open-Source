@@ -1,0 +1,33 @@
+{
+  "id": "SaturnFNSeries",
+  "path": "/Game/Athena/Items/Cosmetics/Series/SaturnFNSeries",
+  "template": "Athena/Items/Cosmetics/Series/CreatorCollabSeries",
+  "name": { "namespace": "SaturnFN", "key": "SaturnFNSeries_DisplayName", "en": "SaturnFN Series", "fr": "Série SaturnFN" },
+  "colors": {
+    "Color1": [0.2, 0.62, 1, 1],
+    "Color2": [0.03, 0.3, 0.86, 1],
+    "Color3": [0.01, 0.12, 0.42, 1],
+    "Color4": [0.004, 0.045, 0.16, 1],
+    "Color5": [0.001, 0.012, 0.05, 1]
+  },
+  "background": {
+    "image": "saturnfn-background.png",
+    "path": "/Game/Athena/UI/Series/Art/SaturnFN/T_UI_SaturnFNSeries_Bg",
+    "template": "Athena/UI/Series/Art/DCU-Series/T_Ui_CreatorsCollab_Bg"
+  },
+  "card": {
+    "path": "/Game/Athena/UI/Frontend/CosmeticItemCard/Materials/M_UI_ItemCard_V2_SaturnFNSeries",
+    "template": "Athena/UI/Frontend/CosmeticItemCard/Materials/M_UI_ItemCard_V2_DCUSeries",
+    "seriesTexture": "/Game/Athena/UI/Series/Art/DCU-Series/T-BlackMonday-Background",
+    "vectorParameters": {
+      "RGB 1": [0.12, 0.45, 1, 1],
+      "RGB 2": [0.02, 0.16, 0.55, 1],
+      "Rarity 1 Overide": [0.25, 0.65, 1, 1],
+      "Rarity 2 Overide": [0.05, 0.35, 0.95, 1]
+    }
+  },
+  "backgroundMaterial": {
+    "path": "/Game/Athena/UI/Series/Art/SaturnFN/M_UI_SaturnFNSeries_Inst",
+    "template": "Athena/UI/Series/Art/M_DC_Series_Store_Inst"
+  }
+}

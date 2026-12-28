@@ -1,0 +1,50 @@
+appId: fn.saturn.launcher
+productName: SaturnFN
+artifactName: '${productName}-${version}-${arch}.${ext}'
+copyright: SaturnFN
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+  - '!**/*.{ts,tsx,cpp,cc,c,h,hpp,m,mm,command}'
+asar: true
+artifactBuildCompleted: ./scripts/check-archive.mjs
+beforePack: ./scripts/before-pack.cjs
+extraResources:
+  - from: build/GameReplay
+    to: GameReplay
+  - from: resources/engine.zip
+    to: engine.zip
+  - from: resources/bubble-wrap
+    to: bubble-wrap
+    filter:
+      - z_BubbleBuilds_P.pak
+      - z_BubbleBuilds_P.sig
+# saturnfn://launch (the website page behind the Discord presence's "Lancer SaturnFN" button) opens the installed launcher.
+protocols:
+  - name: SaturnFN
+    schemes: [saturnfn]
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  category: public.app-category.games
+  icon: build/icon.icns
+  # Ad hoc signature: no Apple Developer account. Friends open it once with right click > Open.
+  identity: '-'
+  hardenedRuntime: false
+dmg:
+  title: SaturnFN
+# The launcher runs the engine's Node scripts with its own binary (ELECTRON_RUN_AS_NODE): keep that fuse on.
+electronFuses:
+  runAsNode: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  # A modified launcher refuses to start: its code only loads from app.asar, checked against the hash in Info.plist.
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true

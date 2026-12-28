@@ -2,7 +2,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
+const http = require('node:http');
 const { RelayHub, MAX_DATAGRAM } = require('../Server/Multiplayer/relay');
+const { createServer } = require('../Server/Multiplayer/server');
 
 class Socket extends EventEmitter {
   constructor() { super(); this.writes = []; this.destroyed = false; this.writableEnded = false; this.writableLength = 0; }
@@ -134,4 +136,18 @@ for (const revoked of ['host', 'guest']) test(`a revoked ${revoked} session stop
   guest.emit('data', packet);
   assert.equal(host.writes.length, count);
   assert.equal((revoked === 'host' ? host : guest).destroyed, true);
+});
+
+test('a malformed HTTP request target returns 400 and the service still answers health checks', async t => {
+  const server = createServer({ store: {}, social: {}, log() {} });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const call = path => new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port: server.address().port, path, agent: false }, res => {
+      res.resume(); res.once('end', () => resolve(res.statusCode));
+    });
+    req.once('error', reject); req.end();
+  });
+  assert.equal(await call('http://['), 400);
+  assert.equal(await call('/v1/health'), 200);
 });

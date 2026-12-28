@@ -1,0 +1,142 @@
+# Build the Intel server with Xcode Command Line Tools (Rosetta on Apple Silicon).
+CXX := /usr/bin/clang++
+# Players run older macOS versions than this Mac: without a minimum, clang targets the SDK (26.5) and dyld refuses the
+# injected dylib on any older Mac, so Fortnite closes at once. 12.0 is the oldest macOS the Electron launcher runs on.
+MAC_ARCH := -arch x86_64 -mmacosx-version-min=12.0
+SOURCE_DIR := Source
+BINARY_DIR := Binaries/Mac
+OBJECT_DIR := Intermediate/Build/Mac
+TARGET := $(BINARY_DIR)/FortExternalServer
+SOURCES := $(shell find $(SOURCE_DIR) -name '*.cpp' -not -path '*/Private/Windows/*')
+OBJECTS := $(patsubst $(SOURCE_DIR)/%.cpp,$(OBJECT_DIR)/%.o,$(SOURCES))
+CXXFLAGS := -std=c++20 $(MAC_ARCH) -O2 -g -Wall -Wextra -Wno-unused-parameter -MMD -MP -I$(SOURCE_DIR) -D_DARWIN_C_SOURCE
+LDLIBS := -framework CoreFoundation
+
+.PHONY: all clean
+all: $(TARGET)
+$(TARGET): $(OBJECTS) Tools/mac-server.entitlements.plist
+	@mkdir -p $(dir $@)
+	$(CXX) $(MAC_ARCH) $(OBJECTS) -o $@ $(LDLIBS)
+	/usr/bin/codesign --force --sign - --entitlements Tools/mac-server.entitlements.plist $@
+$(OBJECT_DIR)/%.o: $(SOURCE_DIR)/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+clean:
+	rm -rf $(OBJECT_DIR) $(TARGET) $(PLAYER_OBJECT_DIR) $(PLAYER_TARGET)
+-include $(OBJECTS:.o=.d)
+
+# The host players install (Launcher/scripts/pack-engine.mjs): Solo, Duo, Squads and Arena only. LateGame Arena and dedicated
+# hosting run on SaturnFN's Linux match servers, which keep $(TARGET). FortLateGame.cpp is not compiled in, so the link fails
+# if player code still reaches it; hidden visibility and dead stripping let the release strip leave no C++ names behind, and
+# without RTTI (the code uses no typeid, dynamic_cast or exceptions) no std::function lambda keeps its function's name either.
+# The objects depend on this file so a flag change rebuilds them.
+PLAYER_OBJECT_DIR := Intermediate/Build/MacPlayer
+PLAYER_TARGET := Binaries/MacPlayer/FortExternalServer
+PLAYER_SOURCES := $(filter-out $(SOURCE_DIR)/FortniteGame/Private/Gameplay/FortLateGame.cpp,$(SOURCES))
+PLAYER_OBJECTS := $(patsubst $(SOURCE_DIR)/%.cpp,$(PLAYER_OBJECT_DIR)/%.o,$(PLAYER_SOURCES))
+PLAYER_CXXFLAGS := $(CXXFLAGS) -DSATURN_PLAYER_ENGINE=1 -fvisibility=hidden -fvisibility-inlines-hidden -fno-rtti
+.PHONY: player
+player: $(PLAYER_TARGET)
+$(PLAYER_TARGET): $(PLAYER_OBJECTS) Tools/mac-server.entitlements.plist
+	@mkdir -p $(dir $@)
+	$(CXX) $(MAC_ARCH) $(PLAYER_OBJECTS) -o $@ $(LDLIBS) -Wl,-dead_strip
+	/usr/bin/codesign --force --sign - --entitlements Tools/mac-server.entitlements.plist $@
+$(PLAYER_OBJECT_DIR)/%.o: $(SOURCE_DIR)/%.cpp Makefile.mac
+	@mkdir -p $(dir $@)
+	$(CXX) $(PLAYER_CXXFLAGS) -c $< -o $@
+-include $(PLAYER_OBJECTS:.o=.d)
+
+TEST_OBJECTS := $(filter $(OBJECT_DIR)/Runtime/Core/% $(OBJECT_DIR)/Runtime/RemoteProcess/%,$(OBJECTS))
+CORE_OBJECTS := $(filter $(OBJECT_DIR)/Runtime/CoreUObject/%,$(OBJECTS))
+PROFILE_OBJECT := $(OBJECT_DIR)/FortniteGame/Private/Versioning/Season13BuildProfile.o
+SETTINGS_OBJECT := $(OBJECT_DIR)/Server/Private/ServerSettings.o
+.PHONY: test
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Gameplay/FortDuoMarkers.h
+Binaries/Mac/MacRuntimeTests: Tests/MacRuntimeTests.cpp Source/FortniteGame/Public/AI/FortAICombatRules.h Source/FortniteGame/Public/AI/FortAIPlayerRules.h Source/FortniteGame/Public/AI/FortAIWorldQuery.h Source/FortniteGame/Public/Gameplay/FortBuildMode.h Source/FortniteGame/Public/Gameplay/FortBuildingGrid.h Source/FortniteGame/Public/Gameplay/FortHarvesting.h Source/FortniteGame/Public/Gameplay/FortMapRendering.h Source/FortniteGame/Public/Gameplay/FortLootSelection.h Source/FortniteGame/Public/Gameplay/FortPickupRules.h Source/FortniteGame/Public/Inventory/FortInventory.h Source/FortniteGame/Public/Gameplay/FortSafeZoneTiming.h Source/FortniteGame/Public/Gameplay/FortBattleRoyalePlan.h Source/FortniteGame/Public/Player/FortPlayerLifecycle.h $(TEST_OBJECTS) $(CORE_OBJECTS) $(PROFILE_OBJECT)
+	$(CXX) $(CXXFLAGS) $< $(TEST_OBJECTS) $(CORE_OBJECTS) $(PROFILE_OBJECT) $(SETTINGS_OBJECT) -o $@ $(LDLIBS)
+Binaries/Mac/MacRuntimeTests: $(SETTINGS_OBJECT) Source/FortniteGame/Public/Gameplay/FortChugSplash.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Gameplay/FortHitCollision.h
+Binaries/Mac/MacRuntimeTests Binaries/Mac/LocalServiceRedirect.dylib: Tools/Match/MacDamageNumbers.h Tools/Match/MacProjectileHits.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Gameplay/FortGuestSmoothing.h Source/FortniteGame/Public/Gameplay/FortWeaponVisuals.h
+Binaries/Mac/MacRuntimeTests: Tools/Match/MacWeaponTrace.h Tools/Match/MacGroupEmote.h Tools/Match/MacMapWidget.h Tools/Match/MacFoundationState.h Tools/Match/MacServerReplication.h Tools/Match/MacAbilityActivation.h Tools/Match/MacTeamMap.h Tools/Match/MacJoinGuard.h Source/FortniteGame/Public/Gameplay/FortArena.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/AI/FortAIWorkSlice.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/AI/FortAISpatialGrid.h Source/FortniteGame/Public/Inventory/FortInventoryEntries.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/AI/FortAIInventoryRules.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/AI/FortAILocalNavigation.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Gameplay/FortSessionAdmission.h Source/FortniteGame/Public/Gameplay/FortLateGamePlan.h Source/FortniteGame/Public/Gameplay/FortGarbageCollection.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Gameplay/FortAntiCheatRules.h Source/FortniteGame/Public/Gameplay/FortLagCompensationRules.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Gameplay/FortSoloBotMaterials.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Gameplay/FortLootSharks.h Source/FortniteGame/Public/Gameplay/FortWaterSurface.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Player/FortPlayerCosmetics.h Source/FortniteGame/Public/Gameplay/FortQuests.h
+Binaries/Mac/MacRuntimeTests: Source/FortniteGame/Public/Player/FortTeamRoster.h Source/FortniteGame/Public/Athena/FortGameMembers.h
+Binaries/Mac/MacSpectatingTests: Tests/MacSpectatingTests.cpp Tools/Match/MacDuoPanel.h Tools/Match/MacSpectatorControls.h Tools/Match/MacFreecam.h Tools/Match/MacKillFx.h Source/FortniteGame/Public/Player/FortSpectating.h
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -Werror $< -o $@
+Binaries/Mac/MacSpectatorControlsTests: Tests/MacSpectatorControlsTests.mm Tools/Lobby/MacSpectatorControls.mm
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -fobjc-arc -framework AppKit -framework QuartzCore $< -o $@
+test: Binaries/Mac/MacRuntimeTests Binaries/Mac/MacSpectatingTests Binaries/Mac/MacSpectatorControlsTests
+	Binaries/Mac/MacSpectatorControlsTests
+	Binaries/Mac/MacRuntimeTests
+	Binaries/Mac/MacSpectatingTests
+
+.PHONY: test-match
+test-match: $(TARGET) $(PLAYER_TARGET)
+	node --test Tests/MatchTests.js Tests/LobbyMatchTests.js
+
+Binaries/Mac/MacProbe: Tools/Match/MacProbe.cpp $(TEST_OBJECTS) Tools/mac-server.entitlements.plist
+	$(CXX) $(CXXFLAGS) $< $(TEST_OBJECTS) -o $@ $(LDLIBS)
+	/usr/bin/codesign --force --sign - --entitlements Tools/mac-server.entitlements.plist $@
+
+ENGINE_PROBE_OBJECTS := $(TEST_OBJECTS) $(filter $(OBJECT_DIR)/Runtime/CoreUObject/% $(OBJECT_DIR)/Runtime/Engine/%,$(OBJECTS)) $(OBJECT_DIR)/FortniteGame/Private/Versioning/Season13BuildProfile.o $(OBJECT_DIR)/FortniteGame/Private/Athena/FortGameModeAthena.o $(OBJECT_DIR)/FortniteGame/Private/Athena/FortGameStateAthena.o $(OBJECT_DIR)/FortniteGame/Private/Player/FortPlayerControllerAthena.o
+Binaries/Mac/MacEngineProbe: Tools/Match/MacEngineProbe.cpp $(ENGINE_PROBE_OBJECTS) Tools/mac-server.entitlements.plist
+	$(CXX) $(CXXFLAGS) $< $(ENGINE_PROBE_OBJECTS) -o $@ $(LDLIBS)
+	/usr/bin/codesign --force --sign - --entitlements Tools/mac-server.entitlements.plist $@
+
+GAMEPLAY_PROBE_OBJECTS := $(OBJECT_DIR)/FortniteGame/Private/Gameplay/FortAbilitySet.o $(OBJECT_DIR)/FortniteGame/Private/Gameplay/FortAircraft.o $(OBJECT_DIR)/FortniteGame/Private/Gameplay/FortLoot.o $(OBJECT_DIR)/FortniteGame/Private/Player/FortPlayerBootstrap.o $(OBJECT_DIR)/FortniteGame/Private/Inventory/FortInventory.o $(OBJECT_DIR)/FortniteGame/Private/AI/FortAthenaAI.o $(OBJECT_DIR)/FortniteGame/Private/AI/FortAIBehavior.o
+GAMEPLAY_PROBE_OBJECTS += $(OBJECT_DIR)/FortniteGame/Private/Gameplay/FortServerGameplay.o
+Binaries/Mac/MacReflectProbe: Tools/Match/MacPerformance.h
+Binaries/Mac/MacReflectProbe: Tools/Match/MacReflectProbe.cpp Source/FortniteGame/Public/Gameplay/FortXPEvents.h Source/FortniteGame/Public/Gameplay/FortMapRendering.h Source/FortniteGame/Public/Gameplay/FortMapPopulation.h Source/FortniteGame/Public/Gameplay/FortVehicleInteraction.h Source/FortniteGame/Public/Gameplay/FortHarvesting.h Source/FortniteGame/Public/Player/FortPlayerLifecycle.h $(ENGINE_PROBE_OBJECTS) $(GAMEPLAY_PROBE_OBJECTS) Tools/mac-server.entitlements.plist
+	$(CXX) $(CXXFLAGS) $< $(ENGINE_PROBE_OBJECTS) $(GAMEPLAY_PROBE_OBJECTS) -o $@ $(LDLIBS)
+	/usr/bin/codesign --force --sign - --entitlements Tools/mac-server.entitlements.plist $@
+
+.PHONY: test-multiplayer
+test-multiplayer:
+	node --disable-warning=ExperimentalWarning --test Tests/MultiplayerRelaySecurityTests.js
+	node --disable-warning=ExperimentalWarning --test Tests/MultiplayerServerTests.js Tests/SeasonProgressionTests.js Tests/MultiplayerSocialTests.js Tests/MultiplayerGameTests.js Tests/MultiplayerQueueTests.js Tests/MultiplayerFairPlayTests.js Tests/BattleRoyalePlanTests.js Tests/MultiplayerAntiCheatTests.js Tests/ArenaTests.js Tests/ProtectionTests.js Tests/LateGameTests.js Tests/LateGameRewardsTests.js Tests/DedicatedLateGameTests.js Tests/MultiplayerDeployTests.js Tests/MultiplayerXmppSecurityTests.js Tests/DiscordStatusTests.js Tests/DiscordFaqTests.js Tests/DiscordWordFilterTests.js Tests/ShopSelectionTests.js Tests/DiscordShopTests.js Tests/DiscordInviteTests.js Tests/DiscordPasswordTests.js
+
+.PHONY: test-lobby
+# Keep the diagnostic build in a separate directory.
+Binaries/Mac/LocalServiceRedirect.dylib: NATIVE_LOG_FLAGS := -DSATURN_PUBLIC_NATIVE=1
+Binaries/MacPrivate/LocalServiceRedirect.dylib: Binaries/Mac/LocalServiceRedirect.dylib
+Binaries/MacPrivate/LocalServiceRedirect.dylib Binaries/Mac/LocalServiceRedirect.dylib: Makefile.mac Tools/Match/MacShopLayout.inl Tools/Match/MacSaturnBanners.cpp Tools/Lobby/LocalServiceRedirect.mm Tools/Lobby/MacGameControllers.mm Tools/Lobby/MacControllerState.h Tools/Lobby/MacQuitGuard.mm Tools/Lobby/MacSpectatorControls.mm Tools/Lobby/MacStretchedResolution.mm Tools/Lobby/MacQuitGuard.h Tools/Match/NativeMacMatch.cpp Tools/Match/MacWeaponTrace.h Tools/Match/MacGroupEmote.h Tools/Match/MacMapWidget.h Tools/Match/MacFoundationState.h Tools/Match/MacServerReplication.h Tools/Match/MacAbilityActivation.h Tools/Match/MacTeamMap.h Tools/Match/MacJoinGuard.h
+	@mkdir -p $(dir $@)
+	$(CXX) -std=c++17 $(MAC_ARCH) -O2 -g $(NATIVE_LOG_FLAGS) -dynamiclib -fobjc-arc -framework Foundation -framework AppKit -framework QuartzCore -framework IOKit -framework GameController Tools/Lobby/LocalServiceRedirect.mm Tools/Lobby/MacGameControllers.mm Tools/Lobby/MacQuitGuard.mm Tools/Lobby/MacSpectatorControls.mm Tools/Lobby/MacStretchedResolution.mm Tools/Match/NativeMacMatch.cpp Tools/Match/MacSaturnBanners.cpp -o $@
+	/usr/bin/codesign --force --sign - $@
+Binaries/Mac/LocalServiceRedirectTests: Tests/LocalServiceRedirectTests.mm Tools/Lobby/MacControllerState.h Tools/Lobby/MacQuitGuard.h
+	@mkdir -p $(dir $@)
+	$(CXX) -std=c++17 $(MAC_ARCH) -fobjc-arc -framework Foundation -framework AppKit $< -o $@
+Binaries/Mac/LocalServiceRedirect.dylib: Tools/Match/MacSaturnBanners.cpp Tools/Match/MacDuoPanel.h Tools/Match/MacSpectatorControls.h Tools/Match/MacFreecam.h Tools/Match/MacKillFx.h Tools/Match/Art/achievement-lategame.png Makefile.mac
+Binaries/Mac/LocalServiceRedirect.dylib: Tools/Match/MacPerformance.h Tools/Match/MacResetOnRelease.h Tools/Match/MacPreferredItemSlots.h Tools/Match/MacPreEdit.h Tools/Match/MacGuestNetwork.h Tools/Match/MacShaderRecord.h
+Binaries/Mac/MacPerformanceTests: Tests/MacPerformanceTests.cpp Tools/Match/MacPerformance.h
+	@mkdir -p $(dir $@)
+	$(CXX) -std=c++17 $(MAC_ARCH) -Wall -Wextra -Werror $< -o $@
+Binaries/Mac/MacPreEditTests: Tests/MacPreEditTests.cpp Tools/Match/MacPreEdit.h
+	@mkdir -p $(dir $@)
+	$(CXX) -std=c++17 $(MAC_ARCH) -Wall -Wextra -Werror $< -o $@
+Binaries/Mac/MacGuestNetworkTests: Tests/MacGuestNetworkTests.cpp Tools/Match/MacGuestNetwork.h Tools/Match/MacShaderRecord.h
+	@mkdir -p $(dir $@)
+	$(CXX) -std=c++17 $(MAC_ARCH) -Wall -Wextra -Werror $< -o $@
+test-lobby: Binaries/Mac/LocalServiceRedirect.dylib Binaries/Mac/LocalServiceRedirectTests Binaries/Mac/MacPerformanceTests Binaries/Mac/MacPreEditTests Binaries/Mac/MacGuestNetworkTests
+	Binaries/Mac/MacPerformanceTests
+	Binaries/Mac/MacPreEditTests
+	Binaries/Mac/MacGuestNetworkTests
+	DYLD_INSERT_LIBRARIES="$(CURDIR)/Binaries/Mac/LocalServiceRedirect.dylib" Binaries/Mac/LocalServiceRedirectTests
+	SATURNFN_SERVICE_URL=https://saturnfn.example.org DYLD_INSERT_LIBRARIES="$(CURDIR)/Binaries/Mac/LocalServiceRedirect.dylib" Binaries/Mac/LocalServiceRedirectTests
+	SATURNFN_SERVICE_URL=http://example.org DYLD_INSERT_LIBRARIES="$(CURDIR)/Binaries/Mac/LocalServiceRedirect.dylib" Binaries/Mac/LocalServiceRedirectTests
+	node --test Tests/LobbyTests.js Tests/LobbyUiTests.js
+	node --disable-warning=ExperimentalWarning --test Tests/CosmeticPortsTests.js
+	node --test Tests/LobbyLaunchTests.js
+	node --test Tests/PerformanceTests.js
+	node --test Tests/LobbyMatchNetworkTests.js
+	node --disable-warning=ExperimentalWarning --test Tests/LobbySocialTests.js

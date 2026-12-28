@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "ModernEmotes4311",
+  "type": "emote",
+  "recipe": "emote43",
+  "source": {
+    "version": "43.11",
+    "changelist": 60803671,
+    "platform": "Windows",
+    "ioStoreOnly": true,
+    "containers": ["pakchunk0-WindowsClient", "pakchunk0ondemand-WindowsClient", "pakchunk20-WindowsClient", "pakchunk29-WindowsClient", "pakchunk30-WindowsClient",
+      "pakchunk32-WindowsClient", "pakchunk32ondemand-WindowsClient", "pakchunk35-WindowsClient", "pakchunk100fatiad-WindowsClient", "pakchunk100ondemand-WindowsClient",
+      "pakchunk30ondemand-WindowsClient", "pakchunk100iad-WindowsClient"],
+    "onDemand": { "pakchunk100iad-WindowsClient": "https://download.epicgames.com/" },
+    "decodedAudio": "/Volumes/ExampleDrive/saturnfn-work/modern-emotes/decoded-audio"
+  },
+  "target": {
+    "version": "13.40",
+    "changelist": 14190742,
+    "platform": "Mac",
+    "schema": "Saved/Cosmetics/schema13/schema13-full.jsonl"
+  },
+  "emotes": [
+    { "id": "EID_FaithPerch", "name": "Lucy's Float" },
+    { "id": "EID_RadarDigitGloom", "name": "Luh Dumptruck" },
+    { "id": "EID_RadarDigitOrtho", "name": "Aura Transfer" }
+  ],
+  "effects": {
+    "NS_Emote_FaithPerch_Backdrop": { "particleSystem": "/Game/Athena/Effects/Particles/Auras/P_Aura_AuroraBorealis.P_Aura_AuroraBorealis" },
+    "FN_NiagaraNotify_PropSpawn_C": { "niagaraSystem": "/Game/Athena/Effects/Particles/Emotes/NS_Emote_FlyingKite_Poof.NS_Emote_FlyingKite_Poof" },
+    "NS_Default_PropSpawn_Merged": { "niagaraSystem": "/Game/Athena/Effects/Particles/Emotes/NS_Emote_FlyingKite_Poof.NS_Emote_FlyingKite_Poof" },
+    "NS_Emote_RadarDigitGloom_Money": { "original": true },
+    "NS_Emote_RadarDigitOrtho_Aura": { "original": true },
+    "NS_Emote_RadarDigitOrtho_BurstStart": { "original": true },
+    "NS_Emote_RadarDigitOrtho_BurstEnd": { "original": true }
+  },
+  "originalEffects": {
+    "quality": 3,
+    "convertStateless": ["NS_Emote_RadarDigitOrtho_BurstStart", "NS_Emote_RadarDigitOrtho_BurstEnd"],
+    "frontEnd": {
+      "NS_Emote_RadarDigitGloom_Money": { "User.bIsFrontEnd": true },
+      "NS_Emote_RadarDigitOrtho_Aura": { "User.bIsFrontEnd": true },
+      "NS_Emote_RadarDigitOrtho_BurstStart": { "User.bIsFrontEnd": true },
+      "NS_Emote_RadarDigitOrtho_BurstEnd": { "User.bIsFrontEnd": true }
+    },
+    "placements": {
+      "NS_Emote_RadarDigitGloom_Money": { "Monney": [0, -13.4801, 80.669], "Tire_Smoke001": [0, -34.06, 19.48] }
+    },
+    "materials": {
+      "/Game/Effects/Materials/Meshes/Instances/MI_Particle_Mesh_Opaque_Vbucks": {
+        "parent": "/Game/Effects/Niagara/MasterMaterials/Mesh/M_Particle_Mesh_Master.M_Particle_Mesh_Master", "parameters": { "Diffuse": "Diffuse" } },
+      "/Game/Effects/Materials/Smoke/Instances/MI_SmokeV2_Lit_ParticleColor": { "native": "/Game/Effects/Niagara/MasterMaterials/Sprite/MI_Smoke_SubUV.MI_Smoke_SubUV", "subImageSize": [8, 8] },
+      "/BRCosmetics/Animation/Game/MainPlayer/Emotes/RadarDigitOrtho/FX/MI_Emote_RadarDigitOrtho_EnergyWhite": {
+        "parent": "/Game/Athena/Items/Gameplay/BackPacks/CarminePack/FX/M_Jim_Dive_Comet.M_Jim_Dive_Comet", "parameters": "*" },
+      "/BRCosmetics/Weapons/FORT_Melee/Pickaxe_Buffet_Female/FX/MI_Pickaxe_Buffet_Female_Energy_Ring": {
+        "parent": "/Game/Athena/Items/Gameplay/BackPacks/CarminePack/FX/M_Jim_Dive_Comet.M_Jim_Dive_Comet", "parameters": "*" },
+      "/BRCosmetics/Animation/Game/MainPlayer/Emotes/GarlicWhisk/FX/MasamuneMats/MI_AirSprite_Shock_Energy_WindPulse": {
+        "parent": "/Game/Characters/Enemies/DUDEBRO/FX/Sweep/M_DudeBro_Sweep_ChargeUpEnergy.M_DudeBro_Sweep_ChargeUpEnergy", "parameters": "*" },
+      "/Game/Effects/Niagara/MasterMaterials/Flares/MI_Generic_dark_glow_TowSide": {
+        "parent": "/Game/Effects/Fort_Effects/Materials/Flares/M_Radial_Gradient_trans.M_Radial_Gradient_Trans", "parameters": "*" },
+      "/Game/Effects/Niagara/MasterMaterials/SplineThickenTrail/M_SplineThicken_Energy": { "native": "/Game/Effects/Fort_Effects/Materials/Splines/M_Wind_Spline_Travel.M_Wind_Spline_Travel" },
+      "/Game/Effects/Niagara/MasterMaterials/Airflow/MI_SoftAirflow": { "native": "/Game/Athena/Effects/Materials/M_GliderContrail_WheelAirflow.M_GliderContrail_WheelAirflow" },
+      "/Game/Effects/Niagara/MasterMaterials/Aura/M_Character_BodyAura": { "native": "/Game/Effects/Niagara/MasterMaterials/Flares/M_Particle_Flare_HotCenter_Flicker.M_Particle_Flare_HotCenter_Flicker" },
+      "/Game/Effects/Niagara/MasterMaterials/ParticleDecal/M_ParticleDecal_Simple": { "native": "/Game/Effects/Niagara/MasterMaterials/ParticleDecal/M_Energy_Glow_ParticleDecal_Inst.M_Energy_Glow_ParticleDecal_Inst" },
+      "/BRCosmetics/Animation/Game/MainPlayer/Emotes/EmeraldGlassTransform/FX/Materials/M_Jim_Dive_Comet": { "native": "/Game/Athena/Items/Gameplay/BackPacks/CarminePack/FX/M_Jim_Dive_Comet.M_Jim_Dive_Comet" },
+      "/Game/Effects/Niagara/MasterMaterials/Flares/M_Particle_Flare_Translucent": { "native": "/Game/Effects/Fort_Effects/Materials/Flares/M_Radial_Gradient_trans.M_Radial_Gradient_Trans" },
+      "/BRCosmetics/Animation/Game/MainPlayer/Emotes/RushRustle/FX/Materials/MI_Emote_RushRustle_Lamps": {
+        "parent": "/Game/Effects/Fort_Effects/Materials/Flares/M_Radial_Gradient_trans.M_Radial_Gradient_Trans", "parameters": "*" },
+      "/Game/Effects/Niagara/MasterMaterials/Explosion/M_Shockwave_Ring_Small_Inst": { "native": "/Game/Effects/Niagara/MasterMaterials/M_ShockWave_Refract.M_ShockWave_Refract" },
+      "/Game/Gadgets/Assets/VinderTech_GliderChute/Glider_DarkStance/FX/M_Glider_DarkStance_DarkSmoke": {
+        "parent": "/Game/Effects/Niagara/MasterMaterials/Sprite/M_Smoke_SubUV.M_Smoke_SubUV", "parameters": { "Tex": "Smoke Map SubUV" }, "subImageSize": [2, 2] },
+      "/Game/Effects/Fort_Effects/Emotes/Energize_Max/Burst/MI_Emote_Energize_Burst_airflow02": { "native": "/Game/Athena/Effects/Materials/M_GliderContrail_WheelAirflow.M_GliderContrail_WheelAirflow" },
+      "/Game/Effects/Fort_Effects/Emotes/Energize_Max/Burst/MI_Emote_Energize_Burst_airflow02_blur": { "native": "/Game/Athena/Effects/Materials/M_GliderContrail_WheelAirflow.M_GliderContrail_WheelAirflow" },
+      "/Game/Effects/Niagara/MasterMaterials/Smoke/Janus/MI_Smoke_Unlit": { "native": "/Game/Effects/Niagara/MasterMaterials/Sprite/MI_Smoke_SubUV.MI_Smoke_SubUV", "subImageSize": [8, 8] }
+    }
+  },
+  "droppedActorProps": ["BP_Emote_FaithPerch_CameraLensPost_C"],
+  "singleNodeProps": ["/BRCosmetics/Animation/Props/Gadgets_RadarDigitGloom/Meshes/RadarDigitGloom_Gadget"],
+  "propMaterial": {
+    "parent": "/Game/Packages/Fortress_SharedMaterials/Base_Material/M_FN_Character_MASTER.M_FN_Character_MASTER",
+    "parameters": { "Diffuse": "Diffuse", "Normals": "Normals", "SRM": "SpecularMasks", "Emissive": "Emissive" }
+  },
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnModernEmotesData_1_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnModernEmotesData_P.json"
+  },
+  "series": "saturnfn",
+  "base": {
+    "pak": "/Volumes/ExampleDrive/saturnfn-work/doki-doki/final/z_SaturnCosmetics_P.pak",
+    "sha256": "3520756fe4609c95d1b475a4bd2e29c5ff574c64cd27fd74c60b8972eaf09078"
+  },
+  "dependencies": [
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/base/z_SaturnCosmeticsData_P.pak",
+      "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/z_SaturnPoloProdigyData_P.pak",
+      "sha256": "c4d9272d67bd584111023d6c4d3b054c484ae51332afa6467bca79e6fb2f9103",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnPoloProdigyData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/doki-doki/final/z_SaturnDokiDokiData_P.pak",
+      "sha256": "3eb0c4d4316b8792584267de583f785ef84f4d61d6cf22cbcaba122dd88c8285",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnDokiDokiData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/iconic-kim-kardashian/fix-bassin/z_SaturnIconicKimKardashianData_P.pak",
+      "sha256": "445655ef53210aa73002962ebbdfc6e88919b96c13b7c0486ab09440cc4dcf23",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnIconicKimKardashianData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/camille/build/z_SaturnCamilleData_P.pak",
+      "sha256": "414386b154fcd5d5b047f65f05e760e7e163a21a3f5c848048fcefd7f36665ca",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCamilleData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/tung-tung-tung-sahur/fix-hero/z_SaturnTungTungTungSahurData_P.pak",
+      "sha256": "6a106f57dbe2cbbf81de785d8fad63b1aa04dce865f7966ec132f98a76e4c36a",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnTungTungTungSahurData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/yeat/z_SaturnYeatData_P.pak",
+      "sha256": "82f43617bb562240bf019b19d715c9614751b7d0afcb17aa5e421d673f28dda4",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnYeatData_P.json"
+    }
+  ]
+}

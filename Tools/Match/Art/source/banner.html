@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  body { width: 900px; height: 170px; position: relative; }
+  .pill { position: absolute; left: 60px; top: 25px; width: 820px; height: 120px; border-radius: 60px; padding: 3px;
+    background: linear-gradient(90deg, #35c8ff, #5b5cff 60%, #8f8cff); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .inner { width: 100%; height: 100%; border-radius: 58px; position: relative; overflow: hidden;
+    background: linear-gradient(100deg, rgba(14,11,58,.97) 0%, rgba(22,18,92,.96) 60%, rgba(16,30,88,.95) 100%); }
+  .inner::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 140% at 85% 50%, rgba(53,200,255,.16), transparent 70%); }
+  .badge { position: absolute; left: 10px; top: 5px; width: 160px; height: 160px; border-radius: 50%; padding: 4px;
+    background: conic-gradient(from 200deg, #35c8ff, #5b5cff, #8f8cff, #35c8ff); box-shadow: 0 0 34px rgba(53,200,255,.45), 0 10px 26px rgba(0,0,0,.5); }
+  .badge .core { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #1d1878, #0b0930 75%); }
+  .badge img { position: absolute; width: 230px; height: 230px; left: -38px; top: -38px; }
+  .label { position: absolute; left: 196px; top: 21px; font-family: BSK; font-size: 17px; letter-spacing: 4px; color: #4cd3ff; }
+  .title { position: absolute; left: 150px; top: 50%; font-family: BBC; font-size: 44px; color: #fff; transform: translateY(-46%) skewX(-8deg); transform-origin: left;
+    text-shadow: 0 3px 0 rgba(5,4,30,.6); white-space: nowrap; }
+  .title .accent { color: #8f8cff; }
+  .sub { position: absolute; left: 196px; top: 92px; font-family: BSB; font-size: 17px; letter-spacing: 1px; color: rgba(214,224,255,.85); }
+</style></head>
+<body>
+  <div class="pill"><div class="inner">
+    <div class="title">THANKS FOR PLAYING <span class="accent">PROJECT SATURN</span></div>
+  </div></div>
+  <div class="badge"><div class="core"><img src="saturn-no-bg.svg"></div></div>
+</body></html>

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "PoloProdigy",
+  "type": "skin",
+  "recipe": "outfit22",
+  "source": {
+    "version": "22.40",
+    "changelist": 23070899,
+    "platform": "Windows",
+    "containers": [
+      "pakChunkEarly-WindowsClient",
+      "pakchunk0-WindowsClient",
+      "pakchunk10-WindowsClient",
+      "pakchunk10optional-WindowsClient",
+      "pakchunk11-WindowsClient",
+      "pakchunk20-WindowsClient",
+      "pakchunk0optional-WindowsClient",
+      "pakchunk11optional-WindowsClient",
+      "pakchunk20optional-WindowsClient",
+      "pakchunkscb_Curroptional-WindowsClient",
+      "pakchunkscb_ExtRefoptional-WindowsClient"
+    ],
+    "localization": [
+      "Fortnite_locchunk10",
+      "Fortnite"
+    ]
+  },
+  "target": {
+    "version": "13.40",
+    "changelist": 14190742,
+    "platform": "Mac",
+    "schema": "Saved/Cosmetics/schema13/schema13-full.jsonl"
+  },
+  "skins": [
+    {
+      "id": "Character_StallionAviator",
+      "name": "Polo Prodigy"
+    }
+  ],
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnPoloProdigyData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnPoloProdigyData_P.json"
+  },
+  "series": "saturnfn",
+  "base": {
+    "pak": "Saved/Cosmetics/polo-prodigy/base/z_SaturnCosmetics_P.pak",
+    "sha256": "6f3a86f95284fc3742f744015cc2f6985181bbfffbf1a7a29e4dd5d5f79d3e86"
+  },
+  "dependencies": [
+    {
+      "pak": "Saved/Cosmetics/polo-prodigy/base/z_SaturnCosmeticsData_P.pak",
+      "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+    }
+  ],
+  "compatibility": {
+    "materials": "native-parent",
+    "bodyAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Meshes/F_Med_Soldier_01_Skeleton_AnimBP.F_Med_Soldier_01_Skeleton_AnimBP_C",
+    "accessoryAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Skins/RedKnightCube/Meshes/F_MED_Red_Knight_Cube_FaceAcc_AnimBP.F_MED_Red_Knight_Cube_FaceAcc_AnimBP_C"
+  }
+}

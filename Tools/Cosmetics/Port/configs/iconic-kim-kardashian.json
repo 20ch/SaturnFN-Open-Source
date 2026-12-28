@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "IconicKimKardashian",
+  "type": "skin",
+  "recipe": "outfit43",
+  "portRoot": "/Game/SaturnFN/IconicKimKardashian/",
+  "source": {
+    "version": "43.11",
+    "changelist": 60803671,
+    "platform": "Windows",
+    "ioStoreOnly": true,
+    "containers": [
+      "pakchunk0-WindowsClient",
+      "pakchunk0ondemand-WindowsClient",
+      "pakchunk30-WindowsClient",
+      "pakchunk32ondemand-WindowsClient",
+      "pakchunk100fatiad-WindowsClient",
+      "pakchunk100ondemand-WindowsClient",
+      "pakchunk100iad-WindowsClient"
+    ],
+    "onDemand": {
+      "pakchunk100iad-WindowsClient": "https://download.epicgames.com/"
+    }
+  },
+  "target": {
+    "version": "13.40",
+    "changelist": 14190742,
+    "platform": "Mac",
+    "schema": "Saved/Cosmetics/schema13/schema13-full.jsonl"
+  },
+  "skins": [
+    {
+      "id": "Character_QuicheLorraineLime",
+      "name": "Iconic Kim Kardashian",
+      "iconSeason": "S39",
+      "styles": true
+    }
+  ],
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnIconicKimKardashianData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnIconicKimKardashianData_P.json"
+  },
+  "series": "saturnfn",
+  "base": {
+    "pak": "/Volumes/ExampleDrive/saturnfn-work/modern-emotes/build/z_SaturnCosmetics_P.pak",
+    "sha256": "7ca71e37ff99d95dba80548d9e9ead53c8c84b05a30d8d3a69dc1d9eadfda1fc"
+  },
+  "dependencies": [
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/base/z_SaturnCosmeticsData_P.pak",
+      "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/z_SaturnPoloProdigyData_P.pak",
+      "sha256": "c4d9272d67bd584111023d6c4d3b054c484ae51332afa6467bca79e6fb2f9103",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnPoloProdigyData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/doki-doki/final/z_SaturnDokiDokiData_P.pak",
+      "sha256": "3eb0c4d4316b8792584267de583f785ef84f4d61d6cf22cbcaba122dd88c8285",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnDokiDokiData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/modern-emotes/build/z_SaturnModernEmotesData_P.pak",
+      "sha256": "8219d5a74d9fdac6a082c0adc1fff072aa5bd4e4816ada0d16881c573f46c58e",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnModernEmotesData_P.json"
+    }
+  ],
+  "compatibility": {
+    "material": "/Game/Packages/Fortress_SharedMaterials/MaterialInstances/CharacterShader_Female.CharacterShader_Female",
+    "lobbyPawn": "/Game/Athena/PlayerPawn_Athena.PlayerPawn_Athena_C",
+    "lobbyAnimation": "/Game/Abilities/Player/Pawns/MenuScreen_Athena.MenuScreen_Athena_C",
+    "lobbyMontageTable": "/Game/Animation/Game/MainPlayer/Menu/MontageLookUpTables/MediumFemale.MediumFemale",
+    "headAnimation": "/Game/Characters/Player/Common/Fortnite_Base_Head/Fortnite_Base_Head_Export_Skeleton_AnimBP.Fortnite_Base_Head_Export_Skeleton_AnimBP_C",
+    "bodyAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_MED_CarbideOrange_01/Meshes/F_MED_Carbide_Orange_01_AnimBP.F_MED_Carbide_Orange_01_AnimBP_C",
+    "accessoryAnimation": "/Game/Characters/Player/Female/Medium/Bodies/F_Med_Soldier_01/Skins/RedKnightCube/Meshes/F_MED_Red_Knight_Cube_FaceAcc_AnimBP.F_MED_Red_Knight_Cube_FaceAcc_AnimBP_C",
+    "outlines": false,
+    "inheritMaterials": true,
+    "eyelashMaterial": "/Game/Characters/Player/Male/Medium/Bodies/M_MED_Pirate_Progressive/Materials/M_MED_Pirate_Progressive_Seaweed_45.M_MED_Pirate_Progressive_Seaweed_45",
+    "materialOverrides": {
+      "MI_QuicheLorraineLime_Hair": "/Game/Packages/Fortress_SharedMaterials/Base_Material/M_FN_Character_Hair_MASTER.M_FN_Character_Hair_MASTER",
+      "MI_QuicheLorraineLime_HairBun": "/Game/Packages/Fortress_SharedMaterials/Base_Material/M_FN_Character_Hair_MASTER.M_FN_Character_Hair_MASTER",
+      "MI_QuicheLorraineLime_Body": "/Game/Characters/Player/Male/Medium/Bodies/M_MED_Commando_Werewolf/Materials_STW/M_MED_Commando_Werewolf_Tier1_Head_STW.M_MED_Commando_Werewolf_Tier1_Head_STW"
+    },
+    "textureParameters": {
+      "Diffuse": "Diffuse",
+      "Normals": "Normals",
+      "SRM": "SpecularMasks",
+      "Emissive": "Emissive",
+      "Mask": "M"
+    },
+    "materialScalarParameters": {
+      "Roughness Min": "RoughnessMin",
+      "Roughness Max": "RoughnessMax",
+      "UnderCoatMetallicMultiplier": "Undercoat Metallic Multiplier",
+      "UnderCoatRoughness": "Undercoat Roughness"
+    },
+    "materialScalarDefaults": {
+      "MI_QuicheLorraineLime_Body": {
+        "HideElementsOnlyConsidersRedChannel": 1,
+        "emissive mult": 0,
+        "Hide Element 01": 0,
+        "Hide Element 02": 0,
+        "Hide Element 03": 0,
+        "Hide Element 04": 0,
+        "Hide Element 05": 0,
+        "Hide Element 06": 0,
+        "Hide Element 07": 0,
+        "Hide Element 08": 0,
+        "Hide Element 09": 0,
+        "Hide Element 10": 0
+      }
+    },
+    "animateHead": true,
+    "bodyCopyPoseExcludedBones": ["thigh_twist_01_l", "thigh_twist_01_r"],
+    "swapSpecularChannels": true
+  }
+}

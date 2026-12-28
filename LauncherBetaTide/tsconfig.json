@@ -1,0 +1,13 @@
+{
+  "extends": "../Launcher/tsconfig.web.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["../Launcher/src/renderer/src/*"],
+      "@shared/*": ["../Launcher/src/shared/*"],
+      "@solar-icons/react": [".deps/node_modules/@solar-icons/react"],
+      "@mingcute/react": [".deps/node_modules/@mingcute/react"]
+    }
+  },
+  "include": ["src/renderer/src", "../Launcher/src/renderer/src/env.d.ts"]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "Skeleton",
+  "type": "skin",
+  "recipe": "skeleton",
+  "source": { "generated": true },
+  "target": { "version": "13.40", "platform": "Mac", "changelist": 14190742 },
+  "audio": false,
+  "animations": false,
+  "series": "saturnfn",
+  "skin": {
+    "id": "CID_SaturnFN_Skeleton",
+    "name": { "fr": "Skeleton", "en": "Skeleton" },
+    "description": { "fr": "Même la mort l’a lâché.", "en": "Even death let him go." }
+  },
+  "base": {
+    "pak": "/Volumes/ExampleDrive/saturnfn-work/madison-beer/build/z_SaturnCosmetics_P.pak",
+    "sha256": "8a0dee9f691b661dcb275ade938580c85e6899c035167cb8fff683a1a395e6e2"
+  },
+  "dependencies": [{
+    "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/base/z_SaturnCosmeticsData_P.pak",
+    "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+  }],
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnSkeletonData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnSkeletonData_P.json"
+  }
+}

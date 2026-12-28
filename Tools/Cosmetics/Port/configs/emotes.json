@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "SaturnFNEmotes",
+  "type": "emote",
+  "recipe": "emote",
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "source": { "version": "17.40", "changelist": 17269705, "platform": "Windows", "localization": ["Fortnite_locchunk10", "Fortnite"] },
+  "target": { "version": "13.40", "changelist": 14190742, "platform": "Mac" },
+  "base": {
+    "pak": "Saved/Cosmetics/saturnfn-logo-20261102/z_SaturnPickaxes_P.pak",
+    "sha256": "1d11e98568c373ace876a9dbaa338edbf8f4e7a11e85c05b7edad9e73f5f4623",
+    "contents": "Hache Léviathan with its original effects and the 2 November 2026 series logo (launcher 1.3.0-arena.20)"
+  },
+  "series": "saturnfn",
+  "emotes": [
+    { "id": "EID_JanuaryBop", "name": "Jabba Switchway" },
+    { "id": "EID_SandwichBop", "name": "Go Mufasa" },
+    { "id": "EID_Blaster", "name": "Crossbounce" },
+    { "id": "EID_Deflated_6POAZ", "name": "Pump up the Jam" },
+    { "id": "EID_Macaroon_45LHE", "name": "The Macarena" },
+    { "id": "EID_Ruckus", "name": "The Rick Dance" },
+    { "id": "EID_Terminal", "name": "Vulcan Salute" },
+    { "id": "EID_Vivid_I434X", "name": "In Da Party" },
+    { "id": "EID_Cashier_HGQ8X", "name": "Good Guy" },
+    { "id": "EID_Majesty_49JWY", "name": "The Silencer" },
+    { "id": "EID_Believer", "name": "Ska-stra-terrestrial" }
+  ]
+}

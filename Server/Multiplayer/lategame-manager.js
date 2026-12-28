@@ -40,6 +40,14 @@ function settingsProblems(settings) {
   if (!(settings?.drop?.heightCm > 0) || !(settings.drop.spawnRadiusFactor > 0) || settings.drop.spawnRadiusFactor > 1 || !(settings.drop.teamSpreadCm >= 0)) problems.push('Largage invalide.');
   if (!(settings?.siphon?.amount >= 0)) problems.push('Siphon invalide.');
   if (!(settings?.surge?.intervalSeconds > 0) || !(settings.surge.damage > 0) || !Array.isArray(settings.surge.rules)) problems.push('Storm Surge invalide.');
+  if (!(settings?.scoring?.minMatchSeconds >= 0)) problems.push('Résultats invalides.');
+  // The anti-cheat's own knobs (lategame-scoring.js SCORING_DEFAULTS): each may be left out, never set to nonsense.
+  const scoring = settings?.scoring ?? {}, sanction = scoring.hostSanction ?? {};
+  const positive = (value, minimum) => value === undefined || (Number.isFinite(value) && value >= minimum);
+  if (!positive(scoring.minForfeitSeconds, 0) || !positive(scoring.minFirstKillSeconds, 0) ||
+      (scoring.sharedNetwork !== undefined && !['flag', 'void'].includes(scoring.sharedNetwork)) ||
+      !positive(sanction.days, 1) || !positive(sanction.accusers, 2) || !positive(sanction.impossibleTables, 1))
+    problems.push('Règles anti-triche des résultats invalides.');
   return problems;
 }
 

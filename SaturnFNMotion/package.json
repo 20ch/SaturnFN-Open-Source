@@ -1,0 +1,46 @@
+{
+  "name": "saturnfn-motion",
+  "version": "1.0.0",
+  "description": "SaturnFN — product film, 31.5 seconds, 1080p60",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.544",
+    "@remotion/fonts": "4.0.544",
+    "@remotion/media": "4.0.544",
+    "@remotion/motion-blur": "4.0.544",
+    "@remotion/noise": "4.0.544",
+    "@remotion/transitions": "4.0.544",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.544",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.12.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "audio": "node scripts/generate-campaign-audio.mjs",
+    "score": "node scripts/generate-film-score.mjs",
+    "render": "remotion render SaturnFN out/SaturnFN.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "tutorial:score": "node scripts/generate-tutorial-score.mjs",
+    "ad:audio": "node scripts/generate-ad-audio.mjs",
+    "render:ad": "remotion render SaturnFN-LateGameArena-EN out/SaturnFN-LateGameArena-EN.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k && remotion render SaturnFN-LateGameArena-FR out/SaturnFN-LateGameArena-FR.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k",
+    "render:tutorial": "remotion render SaturnFN-Tutoriel out/SaturnFN-Tutoriel.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k && remotion render SaturnFN-Tutorial out/SaturnFN-Tutorial.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

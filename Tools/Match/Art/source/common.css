@@ -1,0 +1,7 @@
+@font-face { font-family: BBC; src: url(fonts/BurbankBigCondensed-Black.otf); }
+@font-face { font-family: BBR; src: url(fonts/BurbankBigRegular-Black.otf); }
+@font-face { font-family: BSB; src: url(fonts/burbanksmall-bold.otf); }
+@font-face { font-family: BSK; src: url(fonts/burbanksmall-black.otf); }
+@font-face { font-family: BSM; src: url(fonts/BurbankSmall-Medium.otf); }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+* { box-sizing: border-box; }

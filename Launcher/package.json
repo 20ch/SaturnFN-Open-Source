@@ -1,0 +1,53 @@
+{
+  "name": "saturnfn",
+  "productName": "SaturnFN",
+  "version": "1.3.0-arena.54",
+  "description": "Launcher SaturnFN",
+  "private": true,
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:repo": "SATURN_ENGINE=repo electron-vite dev",
+    "dev:web": "vite --config vite.web.config.mts --mode launcher-preview --port 5199",
+    "build": "electron-vite build",
+    "build:web": "vite build --config vite.web.config.mts --outDir ../../out-web",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "test:electron": "node tests/electron-extract-regression.mjs",
+    "engine:pack": "node scripts/pack-engine.mjs",
+    "protect": "node --max-old-space-size=4096 scripts/protect-launcher.mjs",
+    "release:check": "node scripts/verify-release.mjs",
+    "release:publish": "node scripts/publish-release.mjs",
+    "dist": "bash scripts/build-replay.sh && npm run engine:pack && electron-vite build && npm run protect && electron-builder --mac --universal"
+  },
+  "dependencies": {
+    "radix-ui": "^1.8.1",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@mingcute/react": "^1.4.1",
+    "@solar-icons/react": "^1.1.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "clsx": "^2.1.1",
+    "electron": "^44.8.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^6.0.0",
+    "javascript-obfuscator": "5.9.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.0",
+    "typescript": "~5.9",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  },
+  "author": "SaturnFN",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

@@ -13,7 +13,7 @@ const token = (format, division) => `LATEGAME_S13_${FORMATS[format].short}_Divis
 const windowId = (format, division) => `LateGame_S13_${FORMATS[format].short}_Division${division}`;
 const BEGIN = '2020-06-17T00:00:00.000Z', END = '2099-01-01T00:00:00.000Z';
 // A full address like the other lobby images: the game's redirect sends it to our server. The game caches each one: a new image needs a new name.
-const IMAGES = 'https://example.invalid/images';
+const IMAGES = 'https://fortnite-public-service-prod11.ol.epicgames.com/images';
 const SELECTOR_IMAGE = `${IMAGES}/lategame_selector.png`;
 
 /** The same divisions and fares as the Arena, with this format's own tokens. */

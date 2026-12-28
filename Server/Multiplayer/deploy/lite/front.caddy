@@ -1,0 +1,24 @@
+# SaturnFN launcher downloads. Authenticate locally and keep the session off the origin.
+@liteImages {
+	method GET HEAD
+	path_regexp liteImages ^/lite/13[.]40-r2/Saturn(1340P[023456]|FN1340Compact)[.]dmg$
+}
+handle @liteImages {
+	header Cache-Control "private, no-store"
+	header X-Content-Type-Options nosniff
+	route {
+		forward_auth 127.0.0.1:3560 {
+			uri /v1/me
+		}
+		reverse_proxy https://127.0.0.1:8446 {
+			header_up Host lite-origin.saturnfn.invalid
+			header_up -Authorization
+			header_up -Cookie
+			header_down -Alt-Svc
+			transport http {
+				tls_server_name lite-origin.saturnfn.invalid
+				tls_trusted_ca_certs /etc/caddy/saturnfn-lite.crt
+			}
+		}
+	}
+}

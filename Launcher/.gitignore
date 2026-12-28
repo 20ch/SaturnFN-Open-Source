@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+dist-engine/
+out-web/
+resources/engine.zip
+build/engine-staging/
+# The repo's root .gitignore drops every build/ folder; keep the app icon.
+!/build/
+/build/*
+!/build/icon.png
+!/build/icon.icns

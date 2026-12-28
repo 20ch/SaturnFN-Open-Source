@@ -1,0 +1,22 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict');
+const { syntheticPackage } = require('./fixture');
+const { Package13 } = require('../lib/package13');
+const { load } = require('../lib/tagged');
+const { configureOwnedMesh } = require('../weapons');
+test('pickaxe preview component retains its source mesh, ownership tag and preload reference', () => {
+  const fixture = syntheticPackage(), pkg = new Package13(fixture.ua, fixture.ue);
+  const mesh = '/Game/Weapons/Test/Meshes/TestAxe';
+  configureOwnedMesh(pkg, 0, { mesh, componentTags: ['PickaxeOwned'] });
+  const built = pkg.build(), parsed = load(built.ua, built.ue), props = parsed.exports[0].props;
+  const ref = parsed.body.readInt32LE(props.find(p => p.name === 'SkeletalMesh').valueAt);
+  const imp = parsed.imports[-ref - 1];
+  assert.equal(imp.name, 'TestAxe');
+  assert.equal(imp.className, 'SkeletalMesh');
+  assert.equal(parsed.imports[-imp.outer - 1].name, mesh);
+  const tags = props.find(p => p.name === 'ComponentTags');
+  assert.equal(parsed.body.readInt32LE(tags.valueAt), 1);
+  assert.equal(parsed.names[parsed.body.readInt32LE(tags.valueAt + 4)], 'PickaxeOwned');
+  assert.ok(new Package13(built.ua, built.ue).dependencies[0][1].includes(ref));
+  assert.throws(() => configureOwnedMesh(pkg, -1, { mesh, componentTags: ['PickaxeOwned'] }), /owned weapon mesh/);
+});

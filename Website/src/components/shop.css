@@ -1,0 +1,58 @@
+.shop { min-height:100svh; background:linear-gradient(#041c2999,transparent 16%,#06161da8 39%,var(--abyss) 88%),url(/assets/ocean.png) 35% 45%/cover; padding:0 18px 36px; overflow:clip }
+.shop header,.shop main { width:min(100%,1120px); margin:auto; position:relative }
+.shop header { display:flex; align-items:center; gap:8px; padding:24px 0 }
+.shop header .brand { margin-right:auto }
+.shop header .quiet-link { color:white; background:#092c399c; border-radius:22px }
+.shop main { margin-top:clamp(32px,7vh,98px); --size:clamp(72px,13vw,154px); padding-top:calc(var(--size)*.86 + 30px) }
+.shop .season-title { position:absolute; top:0; left:0; margin:0; font-size:var(--size); filter:drop-shadow(0 5px 15px #00172755) }
+.shop .season-sea { color:#9cead9; filter:none; opacity:.95 }
+.shop .waterline { top:calc(var(--size)*.5); left:-100vw; right:-100vw }
+.shop section { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+.shop article,.shop dialog { border:1px solid #ace8df47; border-radius:24px; box-shadow:0 20px 48px #00141d55; background:linear-gradient(145deg,#133e49,#071d27); overflow:hidden }
+.shop article { display:flex; flex-direction:column }
+.product-art { position:relative; height:clamp(200px,29vh,314px); display:grid; place-items:center; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 50% 72%,#acfce8,#20978e 51%,#0d4554) }
+.product-art.skeleton { background:radial-gradient(ellipse at 50% 72%,#f7dcff,#8969c4 54%,#31254e) }
+.product-art::before { content:''; position:absolute; inset:0; background:repeating-radial-gradient(circle at 50% 68%,transparent 0 36px,#fff2 37px,transparent 38px 65px); z-index:-1 }
+.product-art>img { position:absolute; height:107%; bottom:-6%; width:auto; filter:drop-shadow(0 6px 12px #140e3566) }
+.lockers { display:flex; width:58%; max-width:min(214px,21vh); aspect-ratio:1.15; transform:rotate(-7deg); filter:drop-shadow(8px 14px 9px #00272b75) }
+.lockers div { position:relative; width:33.33%; border:3px solid #092e3d; border-radius:6px; background:linear-gradient(115deg,#62b7bf,#18617b 40%,#113b57); box-shadow:inset 2px 2px #fff8,inset -4px -3px #03263899; transform:scale(.92) }
+.lockers div:nth-child(2) { transform:scale(1.14); z-index:1; background:linear-gradient(120deg,#ffe8af,#ff943c 42%,#ca4724); border-color:#712d16 }
+.lockers i,.lockers i::after { position:absolute; left:19%; top:10%; width:62%; height:12%; background:repeating-linear-gradient(#001525a8 0 12%,#fffa 13% 17%,transparent 18% 34%) }
+.lockers i::after { content:''; top:570%; width:100%; left:0; height:100% }
+.lockers b { position:absolute; width:9%; height:15%; left:9%; top:44%; border-radius:5px; background:#d6f3ef; box-shadow:2px 1px 2px #001322 }
+.lockers span { display:block; text-align:center; margin-top:62%; font:800 18px var(--font-display); color:#fff9 }
+.lockers img { position:absolute; top:37%; left:23%; width:63%; transform:rotate(12deg) }
+.lockers div:nth-child(2) span { visibility:hidden }
+.product-copy,.shop form { display:flex; flex-direction:column; flex:1; padding:clamp(19px,3vw,30px); gap:12px }
+.shop h2 { display:flex; justify-content:space-between; font:800 clamp(32px,4vw,46px)/1 var(--font-display); text-transform:uppercase; margin:0 }
+.shop h2 span { color:var(--seafoam) }
+.shop p,.shop footer { color:#c5dadc; font-size:15px; line-height:1.5; margin:0 0 12px }
+.shop .download-button { margin-top:auto; min-height:52px; font-size:22px; cursor:pointer }
+.shop footer { margin:28px auto 0; display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px }
+.shop footer svg { flex:none; width:17px; height:17px }
+.shop dialog { position:fixed; margin:auto; width:min(430px,93vw); color:var(--foam); overflow:auto; max-height:92svh }
+.shop dialog::backdrop { background:#00131ec9; backdrop-filter:blur(8px) }
+.shop form .quiet-link { align-self:flex-end; margin:-10px -10px 0 0 }
+.shop label { margin-top:12px; font-weight:600 }
+.shop input { border-radius:10px; border:1px solid var(--line-strong); background:#041a24; padding:13px; font-size:16px }
+.shop [role=alert] { color:#ffc2af }
+.shop [role=status] { background:var(--deep); border-radius:10px; padding:12px }
+.product-art.rename-pack { background:radial-gradient(ellipse at 50% 72%,#ffe5a6,#dc8045 54%,#732d41) }
+.rename-card { position:relative; transform:rotate(-10deg); color:#fff5d8; filter:drop-shadow(0 10px 9px #54202966) }
+.rename-card svg { display:block; width:clamp(150px,17vw,204px); height:auto }
+.rename-card b { position:absolute; right:-6%; bottom:6%; background:#092e3d; color:#ffdd88; border:3px solid; padding:2px 13px; border-radius:30px; font:900 36px var(--font-display) }
+.shop h2 { gap:8px; font-size:clamp(27px,3.2vw,38px) }
+.shop h2 span { white-space:nowrap }
+@media(max-width:920px){
+  .shop section { grid-template-columns:1fr }
+  .shop main { max-width:460px; --size:clamp(60px,18vw,108px) }
+  .shop header { gap:4px }
+  .shop header .quiet-link { padding:0 8px }
+  .product-art { height:214px }
+  .lockers { max-width:168px }
+  .shop footer { font-size:12px }
+}
+
+.product-art.skeleton .outfit { left:32%; transform:translateX(-50%) }
+.product-art.skeleton .crown { right:1%; bottom:7%; width:48%; height:86%; object-fit:contain; filter:drop-shadow(0 6px 9px #23124580) }
+.shop dialog #order-title { font-size:clamp(28px,4vw,36px) }

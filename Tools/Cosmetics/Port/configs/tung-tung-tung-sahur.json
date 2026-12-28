@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "TungTungTungSahur",
+  "type": "skin",
+  "recipe": "outfit43",
+  "portRoot": "/Game/SaturnFN/TungTungTungSahur/",
+  "source": {
+    "version": "43.11",
+    "changelist": 60803671,
+    "platform": "Windows",
+    "ioStoreOnly": true,
+    "containers": [
+      "pakchunk0-WindowsClient",
+      "pakchunk0ondemand-WindowsClient",
+      "pakchunk30-WindowsClient",
+      "pakchunk32-WindowsClient",
+      "pakchunk32ondemand-WindowsClient",
+      "pakchunk100fatiad-WindowsClient",
+      "pakchunk100ondemand-WindowsClient",
+      "pakchunk100iad-WindowsClient"
+    ],
+    "onDemand": {
+      "pakchunk100iad-WindowsClient": "https://download.epicgames.com/"
+    }
+  },
+  "target": {
+    "version": "13.40",
+    "changelist": 14190742,
+    "platform": "Mac",
+    "schema": "Saved/Cosmetics/schema13/schema13-full.jsonl"
+  },
+  "skins": [
+    {
+      "id": "Character_ChorusPunt",
+      "name": "Tung Tung Tung Sahur",
+      "iconSeason": "S40",
+      "headPoseAsset": "/BRCosmetics/Characters/Player/Male/Medium/Heads/M_MED_ChorusPunt_Head/Meshes/M_MED_ChorusPunt_Head_PoseAsset"
+    }
+  ],
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnTungTungTungSahurData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnTungTungTungSahurData_P.json"
+  },
+  "series": "saturnfn",
+  "base": {
+    "pak": "/Volumes/ExampleDrive/saturnfn-work/camille/build/z_SaturnCosmetics_P.pak",
+    "sha256": "7e5b885b9dbf86627baebfd474485c97450b1fef96ef0f6860f14dc993cf5592"
+  },
+  "dependencies": [
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/base/z_SaturnCosmeticsData_P.pak",
+      "sha256": "6c978532d3db3abaf48ed0a37cf31a3aa7d2dd65348f57d918dff5b610b62b02",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/polo-prodigy/z_SaturnPoloProdigyData_P.pak",
+      "sha256": "c4d9272d67bd584111023d6c4d3b054c484ae51332afa6467bca79e6fb2f9103",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnPoloProdigyData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/doki-doki/final/z_SaturnDokiDokiData_P.pak",
+      "sha256": "3eb0c4d4316b8792584267de583f785ef84f4d61d6cf22cbcaba122dd88c8285",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnDokiDokiData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/modern-emotes/build/z_SaturnModernEmotesData_P.pak",
+      "sha256": "8219d5a74d9fdac6a082c0adc1fff072aa5bd4e4816ada0d16881c573f46c58e",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnModernEmotesData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/iconic-kim-kardashian/fix-bassin/z_SaturnIconicKimKardashianData_P.pak",
+      "sha256": "445655ef53210aa73002962ebbdfc6e88919b96c13b7c0486ab09440cc4dcf23",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnIconicKimKardashianData_P.json"
+    },
+    {
+      "pak": "/Volumes/ExampleDrive/saturnfn-work/camille/build/z_SaturnCamilleData_P.pak",
+      "sha256": "414386b154fcd5d5b047f65f05e760e7e163a21a3f5c848048fcefd7f36665ca",
+      "keyFile": "Saved/Cosmetics/keys/z_SaturnCamilleData_P.json"
+    }
+  ],
+  "compatibility": {
+    "material": "/Game/Packages/Fortress_SharedMaterials/MaterialInstances/CharacterShader_Male.CharacterShader_Male",
+    "lobbyPawn": "/Game/Athena/PlayerPawn_Athena.PlayerPawn_Athena_C",
+    "lobbyAnimation": "/Game/Abilities/Player/Pawns/MenuScreen_Athena.MenuScreen_Athena_C",
+    "lobbyMontageTable": "/Game/Animation/Game/MainPlayer/Menu/MontageLookUpTables/MediumMale.MediumMale",
+    "headAnimation": "/Game/Characters/Player/Common/Fortnite_Base_Head/Fortnite_Base_Head_Export_Skeleton_AnimBP.Fortnite_Base_Head_Export_Skeleton_AnimBP_C",
+    "bodyAnimation": "/Game/Characters/Player/Male/Medium/Bodies/M_MED_Commando_Football/Meshes/M_MED_Football_AnimBP.M_MED_Football_AnimBP_C",
+    "outlines": false,
+    "textureParameters": {
+      "Diffuse": "Diffuse",
+      "Normals": "Normals",
+      "SRM": "SpecularMasks",
+      "Mask": "M"
+    },
+    "swapSpecularChannels": true,
+    "animateHead": true,
+    "headCopyPoseExcludedBones": [
+      "L_brow_outer",
+      "L_lip_upper_outer",
+      "L_lip_corner",
+      "R_brow_outer",
+      "R_lip_corner",
+      "L_lip_lower_outer",
+      "R_lip_lower_outer",
+      "R_lip_upper_outer"
+    ]
+  }
+}

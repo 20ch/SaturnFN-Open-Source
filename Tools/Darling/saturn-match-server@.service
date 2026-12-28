@@ -1,0 +1,25 @@
+# SaturnFN Linux match server, one slot per instance: saturn-match-server@1, @2 (Tools/Darling/match-server.js).
+# The slot's account and password are in /etc/saturnfn/match-server-<slot>.env (root:root, 600):
+# SATURN_SERVER_URL, SATURN_SERVER_USERNAME, SATURN_SERVER_PASSWORD. The repo's Tools/Darling, Tools/Match and Tools/Lobby
+# (paths.js, performance.js) are copied to /home/saturn/server, Node to /home/saturn/node.
+[Unit]
+Description=SaturnFN Linux match server, slot %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=saturn
+LimitCORE=0
+Group=saturn
+WorkingDirectory=/home/saturn
+Environment=HOME=/home/saturn USER=saturn SATURN_SLOT=%i
+EnvironmentFile=/etc/saturnfn/match-server-%i.env
+ExecStart=/home/saturn/node/bin/node /home/saturn/server/Tools/Darling/match-server.js
+# The agent stops its game's Darling container itself; a crash restarts the slot, which reports any match it lost.
+Restart=always
+RestartSec=15
+TimeoutStopSec=90
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

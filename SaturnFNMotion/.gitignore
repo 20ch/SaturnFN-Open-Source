@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Burbank is installed locally from a licensed copy.
+/public/ad/fonts/BurbankBigCondensed-Black.ttf

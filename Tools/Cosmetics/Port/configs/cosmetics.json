@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "SaturnFNCosmetics",
+  "type": "cosmetics",
+  "recipe": "cosmetics",
+  "pakName": "z_SaturnCosmetics_P.pak",
+  "pakCompression": "zlib",
+  "encryption": {
+    "pakName": "z_SaturnCosmeticsData_P.pak",
+    "keyFile": "Saved/Cosmetics/keys/z_SaturnCosmeticsData_P.json"
+  },
+  "source": {
+    "version": "17.40",
+    "changelist": 17269705,
+    "platform": "Windows"
+  },
+  "target": {
+    "version": "13.40",
+    "changelist": 14190742,
+    "platform": "Mac",
+    "schema": "Saved/Cosmetics/schema13/schema13-full.jsonl"
+  },
+  "base": {
+    "pak": "Saved/Cosmetics/saturnfn-logo-20261102/z_SaturnPickaxes_P.pak",
+    "sha256": "1d11e98568c373ace876a9dbaa338edbf8f4e7a11e85c05b7edad9e73f5f4623",
+    "contents": "Hache Léviathan with its original effects and the 2 November 2026 series logo (launcher 1.3.0-arena.20)"
+  },
+  "series": "saturnfn",
+  "emotes": [
+    {
+      "id": "EID_JanuaryBop",
+      "name": "Jabba Switchway"
+    },
+    {
+      "id": "EID_SandwichBop",
+      "name": "Go Mufasa"
+    },
+    {
+      "id": "EID_Blaster",
+      "name": "Crossbounce"
+    },
+    {
+      "id": "EID_Deflated_6POAZ",
+      "name": "Pump up the Jam"
+    },
+    {
+      "id": "EID_Macaroon_45LHE",
+      "name": "The Macarena"
+    },
+    {
+      "id": "EID_Ruckus",
+      "name": "The Rick Dance"
+    },
+    {
+      "id": "EID_Terminal",
+      "name": "Vulcan Salute"
+    },
+    {
+      "id": "EID_Vivid_I434X",
+      "name": "In Da Party"
+    },
+    {
+      "id": "EID_Cashier_HGQ8X",
+      "name": "Good Guy"
+    },
+    {
+      "id": "EID_Majesty_49JWY",
+      "name": "The Silencer"
+    },
+    {
+      "id": "EID_Believer",
+      "name": "Ska-stra-terrestrial"
+    }
+  ],
+  "skins": [
+    {
+      "id": "CID_660_Athena_Commando_F_BandageNinjaBlue",
+      "name": "Indigo Kuno"
+    },
+    {
+      "id": "CID_706_Athena_Commando_M_HenchmanBad_34LVU",
+      "name": "SHADOW Enforcer"
+    },
+    {
+      "id": "CID_707_Athena_Commando_M_HenchmanGood_9OBH6",
+      "name": "GHOST Enforcer"
+    },
+    {
+      "id": "CID_848_Athena_Commando_F_DarkNinjaPurple",
+      "name": "Dread Fate"
+    },
+    {
+      "id": "CID_849_Athena_Commando_M_DarkEaglePurple",
+      "name": "Dread Omen"
+    },
+    {
+      "id": "CID_879_Athena_Commando_F_RebirthDefault_F",
+      "name": "Recruit"
+    },
+    {
+      "id": "CID_897_Athena_Commando_F_DarkBomberSummer",
+      "name": "Nightsurf Bomber"
+    },
+    {
+      "id": "CID_899_Athena_Commando_F_Poison",
+      "name": "Grimoire"
+    },
+    {
+      "id": "CID_915_Athena_Commando_F_RavenQuillSkull",
+      "name": "Bone Ravage"
+    },
+    {
+      "id": "CID_917_Athena_Commando_M_DurrburgerSkull",
+      "name": "Bone Boss"
+    },
+    {
+      "id": "CID_918_Athena_Commando_M_TeriyakiFishSkull",
+      "name": "Fishskull"
+    },
+    {
+      "id": "CID_947_Athena_Commando_M_Football20Referee_IN7EY",
+      "name": "Fair Play"
+    },
+    {
+      "id": "CID_948_Athena_Commando_M_Football20Referee_B_QPXTH"
+    },
+    {
+      "id": "CID_949_Athena_Commando_M_Football20Referee_C_SMMEY"
+    },
+    {
+      "id": "CID_950_Athena_Commando_M_Football20Referee_D_MIHME"
+    },
+    {
+      "id": "CID_951_Athena_Commando_M_Football20Referee_E_QBIBA"
+    },
+    {
+      "id": "CID_957_Athena_Commando_F_Ponytail",
+      "name": "Heart-Stopper"
+    },
+    {
+      "id": "CID_977_Athena_Commando_M_Wombat_R7Q8K",
+      "name": "Daryl Dixon"
+    },
+    {
+      "id": "CID_981_Athena_Commando_M_JonesyHoliday",
+      "name": "Cozy Jonesy"
+    },
+    {
+      "id": "CID_985_Athena_Commando_M_TipToe_5L424",
+      "name": "Green Arrow"
+    },
+    {
+      "id": "CID_A_008_Athena_Commando_F_CombatDoll",
+      "name": "Tess"
+    },
+    {
+      "id": "CID_A_010_Athena_Commando_M_Tar_46FMC",
+      "name": "The Flash"
+    },
+    {
+      "id": "CID_A_026_Athena_Commando_F_Kepler_2G59M",
+      "name": "Ellen Ripley"
+    },
+    {
+      "id": "CID_A_035_Athena_Commando_M_LionSoldier",
+      "name": "Centurion"
+    },
+    {
+      "id": "CID_A_063_Athena_Commando_F_CottonCandy",
+      "name": "Rebirth Harley Quinn"
+    },
+    {
+      "id": "CID_A_090_Athena_Commando_M_Caveman",
+      "name": "D'ugh"
+    },
+    {
+      "id": "CID_A_106_Athena_Commando_F_FuturePinkGoal",
+      "name": "The Champion"
+    },
+    {
+      "id": "CID_A_118_Athena_Commando_M_JonesyCattle",
+      "name": "Guernsey"
+    },
+    {
+      "id": "CID_A_130_Athena_Commando_M_HenchmanSummer",
+      "name": "Beach Brutus"
+    },
+    {
+      "id": "CID_976_Athena_Commando_F_Wombat_0GRTQ"
+    },
+    {
+      "id": "CID_A_135_Athena_Commando_F_StreetFashionSummer"
+    },
+    {
+      "id": "CID_A_183_Athena_Commando_M_AntiquePal_S7A9W"
+    },
+    {
+      "id": "CID_A_101_Athena_Commando_M_TacticalWoodlandBlue"
+    },
+    {
+      "id": "CID_A_127_Athena_Commando_F_MechanicalEngineerSummer"
+    },
+    {
+      "id": "CID_A_159_Athena_Commando_M_Cashier_7K3F0"
+    },
+    {
+      "id": "CID_A_040_Athena_Commando_F_Temple"
+    },
+    {
+      "id": "CID_993_Athena_Commando_M_TyphoonRobot_2YRGV"
+    },
+    {
+      "id": "CID_864_Athena_Commando_F_Elastic_E"
+    },
+    {
+      "id": "CID_863_Athena_Commando_F_Elastic_D"
+    },
+    {
+      "id": "CID_862_Athena_Commando_F_Elastic_C"
+    },
+    {
+      "id": "CID_861_Athena_Commando_F_Elastic_B"
+    },
+    {
+      "id": "CID_860_Athena_Commando_F_Elastic"
+    },
+    {
+      "id": "CID_859_Athena_Commando_M_Elastic_E"
+    },
+    {
+      "id": "CID_858_Athena_Commando_M_Elastic_D"
+    },
+    {
+      "id": "CID_857_Athena_Commando_M_Elastic_C"
+    },
+    {
+      "id": "CID_856_Athena_Commando_M_Elastic_B"
+    },
+    {
+      "id": "CID_855_Athena_Commando_M_Elastic"
+    }
+  ],
+  "shaders": {
+    "research": "Saved/Cosmetics/leviathan/shaders/research",
+    "layouts": "Saved/Cosmetics/shader-layouts",
+    "tools": "Saved/Cosmetics/Tools/translators",
+    "checker": "Saved/Cosmetics/Tools/metal-check",
+    "extraLibraries": 4
+  }
+}

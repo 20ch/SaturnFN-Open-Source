@@ -1,0 +1,38 @@
+[
+  {
+    "id": "local_cup_platform",
+    "mode": "solo",
+    "title": { "en": "Platform Cash Cup", "fr": "Platform Cash Cup" },
+    "weekday": 3,
+    "schedule": "Every Wednesday",
+    "image": "platform_cash_cup.png",
+    "colors": ["FF514C", "B80015", "FFF0E9"]
+  },
+  {
+    "id": "local_cup_contenders",
+    "mode": "solo",
+    "title": { "en": "Contender’s Cash Cup", "fr": "Contender’s Cash Cup" },
+    "weekday": 4,
+    "schedule": "Every Thursday",
+    "image": "contenders_cash_cup.png",
+    "colors": ["F438E8", "7936CB", "7AF5FF"]
+  },
+  {
+    "id": "local_cup_friday_nite",
+    "mode": "solo",
+    "title": { "en": "Friday Nite Fortnite", "fr": "Friday Nite Fortnite" },
+    "weekday": 5,
+    "schedule": "Every Friday",
+    "image": "friday_nite_fortnite.png",
+    "colors": ["FFE93C", "FF981B", "FFF8A1"]
+  },
+  {
+    "id": "local_cup_hype_nite",
+    "mode": "solo",
+    "title": { "en": "Hype Nite", "fr": "Hype Nite" },
+    "weekday": 6,
+    "schedule": "Every Saturday",
+    "image": "hype_nite.png",
+    "colors": ["A033FF", "3814A6", "27FFD2"]
+  }
+]
